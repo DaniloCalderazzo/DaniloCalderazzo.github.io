@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" fill="none" role="img" aria-label="GameCraft Lockup Dark">
+  <!-- Isotipo modular -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161A" stroke="#262A33" stroke-width="1.5"/>
+  <path d="M22 14H46C48.209 14 50 15.791 50 18V20C50 22.209 48.209 24 46 24H23C21.895 24 21 24.895 21 26V38C21 39.105 21.895 40 23 40H40V37C40 35.895 40.895 35 42 35H48C49.105 35 50 35.895 50 37V44C50 47.314 47.314 50 44 50H22C15.925 50 11 45.075 11 39V25C11 18.925 15.925 14 22 14Z" fill="#F4F4F5"/>
+  <rect x="30" y="27" width="20" height="7" rx="2.5" fill="#F59E0B"/>
+  <!-- Wordmark -->
+  <text x="78" y="45" font-family="'Outfit', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.03em" fill="#F4F4F5">Game<tspan fill="#F59E0B">Craft</tspan></text>
+</svg>

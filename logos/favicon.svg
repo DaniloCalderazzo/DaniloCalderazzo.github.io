@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="GameCraft Favicon">
+  <rect width="64" height="64" rx="16" fill="#0E1014"/>
+  <path d="M22 13H47C49.209 13 51 14.791 51 17V20C51 22.209 49.209 24 47 24H23.5C22.119 24 21 25.119 21 26.5V37.5C21 38.881 22.119 40 23.5 40H39.5V36.5C39.5 35.119 40.619 34 42 34H48.5C49.881 34 51 35.119 51 36.5V43C51 47.418 47.418 51 43 51H22C15.373 51 10 45.627 10 39V25C10 18.373 15.373 13 22 13Z" fill="#F4F4F5"/>
+  <rect x="29" y="25.5" width="22" height="7" rx="2.5" fill="#F59E0B"/>
+</svg>
