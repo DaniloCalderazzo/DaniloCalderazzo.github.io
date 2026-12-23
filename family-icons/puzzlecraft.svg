@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="PuzzleCraft Icon">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161A" stroke="#262A33" stroke-width="1.5"/>
+  <!-- Pieza modular superior izquierda -->
+  <rect x="14" y="14" width="16" height="16" rx="4" fill="#F4F4F5"/>
+  <!-- Pieza modular inferior izquierda -->
+  <rect x="14" y="34" width="16" height="16" rx="4" fill="#F4F4F5"/>
+  <!-- Pieza modular inferior derecha -->
+  <rect x="34" y="34" width="16" height="16" rx="4" fill="#F4F4F5"/>
+  <!-- Pieza encastrada activa (acento ámbar) -->
+  <rect x="36" y="12" width="16" height="16" rx="4" fill="#F59E0B" transform="rotate(8 44 20)"/>
+</svg>

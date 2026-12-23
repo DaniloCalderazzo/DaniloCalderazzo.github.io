@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024" fill="none" role="img" aria-label="SudokuCraft App Icon Full-Bleed">
+  <!-- Fondo cuadrado full-bleed (listo para máscaras iOS / Android / Stores) -->
+  <rect width="64" height="64" fill="#14161A"/>
+
+  <!-- Fondo de la cuadrícula Sudoku 3x3 -->
+  <rect x="12" y="12" width="40" height="40" rx="7" fill="#1A1D23" stroke="#363C49" stroke-width="1.8"/>
+
+  <!-- Líneas internas de grilla 3x3 -->
+  <path d="M25.333 12V52M38.667 12V52M12 25.333H52M12 38.667H52" stroke="#2E333E" stroke-width="1.5"/>
+
+  <!-- Celda activa / solución (acento Ámbar Craft) -->
+  <rect x="26.2" y="26.2" width="11.6" height="11.6" rx="2.8" fill="#F59E0B"/>
+
+  <!-- Números vectoriales geométricos -->
+  <!-- (0,0) Dígito 1 -->
+  <path d="M17.2 16.9L19.1 15.5V22.1" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- (2,0) Dígito 7 -->
+  <path d="M42.4 15.7H48.2L44.4 22.1" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <!-- (1,1) Dígito 5 en celda ámbar -->
+  <path d="M34.5 29H29.7V31.7H33.5C34.3 31.7 34.7 32.3 34.7 33.1V33.7C34.7 34.5 34.1 35 33.3 35H29.5" stroke="#0E1014" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- (0,2) Dígito 4 -->
+  <path d="M20.3 48.6V42L15.9 46.6H21.7" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <!-- (2,2) Dígito 9 -->
+  <path d="M47.8 44.4C47.8 43.1 46.7 42 45.3 42C43.9 42 42.8 43.1 42.8 44.4C42.8 45.6 43.8 46.5 45.2 46.5C46.6 46.5 47.8 45.6 47.8 44.4ZM47.8 44.4V46.4C47.8 47.8 46.7 48.6 45.3 48.6C44.4 48.6 43.7 48.3 43.2 47.8" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pistas sutiles en celdas vacías -->
+  <circle cx="32" cy="18.667" r="1.25" fill="#71717A" opacity="0.65"/>
+  <circle cx="18.667" cy="32" r="1.25" fill="#71717A" opacity="0.65"/>
+  <circle cx="45.333" cy="32" r="1.25" fill="#71717A" opacity="0.65"/>
+  <circle cx="32" cy="45.333" r="1.25" fill="#71717A" opacity="0.65"/>
+</svg>

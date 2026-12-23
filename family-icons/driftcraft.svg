@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="DriftCraft Icon">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161A" stroke="#262A33" stroke-width="1.5"/>
+  <!-- Trazada de pista minimalista -->
+  <path d="M16 46C16 32 24 22 44 20" stroke="#F4F4F5" stroke-width="6" stroke-linecap="round"/>
+  <path d="M28 48C28 38 33 32 46 31" stroke="#F4F4F5" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <!-- Vehículo / punto de apex ámbar -->
+  <rect x="38" y="13" width="12" height="12" rx="4" transform="rotate(-12 44 19)" fill="#F59E0B"/>
+</svg>

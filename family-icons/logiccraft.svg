@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="LogicCraft Icon">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161A" stroke="#262A33" stroke-width="1.5"/>
+  <!-- Conexiones -->
+  <path d="M22 22H34V42H42" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 42H30" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Nodos -->
+  <circle cx="19" cy="22" r="5" fill="#F4F4F5"/>
+  <circle cx="19" cy="42" r="5" fill="#F4F4F5"/>
+  <!-- Nodo solución (acento ámbar) -->
+  <circle cx="45" cy="42" r="5.5" fill="#F59E0B"/>
+  <circle cx="45" cy="22" r="4.5" stroke="#F4F4F5" stroke-width="3"/>
+</svg>
