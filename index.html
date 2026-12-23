@@ -1,86 +1,388 @@
-<!doctype html>
-<html lang="es">
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="dark">
 <head>
-    <base href="/">
-
-    <meta charset="utf-8">
-    <meta name="author" content="Danilo Calderazzo">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Soy Dani, y este es mi alijo de preguntas, criticas y certezas sobre esta sociedad digital llena de datos e historias.">
-
-    <meta property="og:title" content="Danilo Calderazzo">
-    <meta property="og:type" content="website">
-    <meta property="og:description" content="Soy Dani, y este es mi alijo de preguntas, criticas y certezas sobre esta sociedad digital llena de datos e historias.">
-    <meta property="og:image" content="/assets/Dani.jpg">
-    <meta property="og:width" content="319">
-    <meta property="og:height" content="319">
-    <meta property="og:url" content="https://twitter.com/2_zetas">
-    <meta property="og:site_name" content="Danilo Calderazzo">
-    <meta property="og:locale" content="es_ES">
-
-    <meta name="twitter:site" content="@2_zetas">
-    <meta name="twitter:creator" content="@2_zetas">
-    <meta name="twitter:image" content="./assets/Dani.jpg">
-    <meta name="twitter:image:alt" content="Danilo Calderazzo">
-
-    <!-- Do Not Track (DNT) de tuits incrustados.
-    Véase https://developer.twitter.com/en/docs/twitter-for-websites/privacy -->
-    <meta name="twitter:dnt" content="on">
-    <meta name="twitter:widgets:theme" content="dark">
-
-    <link rel="stylesheet" href="/assets/blog.css">
-    <link rel="alternate" type="application/feed+json" href="/posts/index.json">
-    <link rel="preload" as="script" href="/assets/blog.js" crossorigin>
-    <link rel="preload" as="fetch" href="/posts/index.json" crossorigin>
-    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
-
-    <title>Danilo Calderazzo, más que datos.</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameCraft — Juegos minimalistas. Sin publicidad. Hechos con IA.</title>
+  <meta name="description" content="Estudio independiente de videojuegos minimalistas, sin publicidad y creados con inteligencia artificial. Explorá el catálogo *Craft, incluido SudokuCraft." />
+  <meta property="og:title" content="GameCraft — Estudio de videojuegos minimalistas" />
+  <meta property="og:description" content="Juegos minimalistas. Sin publicidad. Hechos con IA." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens/brand-tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div>
-        <header>
-            <section>
-                <h1>¿Título inteligente?</h1>
+  <header class="site-header">
+    <div class="container">
+      <div class="navbar">
+        <a href="#inicio" class="brand-link" aria-label="GameCraft Inicio">
+          <img src="logos/gamecraft-isotipo-dark.svg" alt="GameCraft" id="navLogo" />
+          <strong class="brand-wordmark">Game<span>Craft</span></strong>
+        </a>
 
-                <details>
-                    <summary>
-                        Me llamo <strong>Danilo Calderazzo</strong>. Busco datos y cosas interesantes que puedan estar tiradas por <strong>la internette</strong>.
-                    </summary>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#principios" data-i18n="nav.principles">Principios</a>
+          <a href="#catalogo" data-i18n="nav.catalog">Catálogo</a>
+          <a href="#nosotros" data-i18n="nav.about">Sobre nosotros</a>
+          <a href="#donar" data-i18n="nav.donate">Donar</a>
+          <a href="#redes" data-i18n="nav.socials">Redes</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
 
-                    <p>Arranque mi viaje estudiando y trabajando en informática y aunque mi interés por la tecnología no ha hecho más que crecer, no me veía arreglando computadoras toda la vida así que vire al mundo de la comunicación en busca de respuestas, hoy en día tengo aún más preguntas que antes pero el viaje se ha vuelto mucho más divertido. Podes ver más de esto en mi <a href="//www.linkedin.com/in/danilocalderazzo/">perfil LinkedIn</a> </p>
-
-                    <p>Me encanta aprender cosas y emprender nuevos proyectos cada vez que puedo así que decidí crear este blog como si fuera un basurero de todas esas cosas que me llaman el interés y compartir lo que aprendo y pienso.</p>
-                    
-                    <p>En conjunto con todo eso también me encantan los videojuegos, las series animadas, el marketing y los datos.</p>
-                    
-                    <p>En este viaje creo que he llegado al punto de partida perfecto donde siento que se unen mis ansias de conocimiento con mi interés por la tecnología y la comunicación. He vuelto a reencontrarme con la programación de la mano del análisis de datos y creo que puedo brindar mi granito de arena a la sociedad desde ese lugar. Podes acompañarme en este viaje a través <a href="//twitter.com/2_zetas">de mi Twitter.</a> También estaré dejando el grueso de mis investigaciones y aprendizajes en <a href="//github.com/DaniloCalderazzo/">un espacio en Github</a>.</p>
-
-                    
-
-                    <p>El <a href="//github.com/jaimeobregon/jaime.gomezobregon.com">código base de este sitio</a> es libre bajo licencia AGPL 3.0, y los contenidos que aquí publico tienen licencia <a href="//creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> es decir que los podes tomar prestados mientras me menciones y mantengas el mismo tipo de licencia.</p>
-                </details>
-            </section>
-            <nav></nav>
-        </header>
-
-        <main>
-            <button tabindex="-1">
-                <svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5z"/>
-                </svg>
-            </button>
-            <article></article>
-        </main>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="langToggle" type="button" aria-label="Cambiar idioma / Switch language">ES</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">DARK</button>
+          <a href="#donar" class="btn btn-primary btn-sm" data-i18n="nav.support">Apoyar</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+      </div>
     </div>
 
-    <script type="module">
-        import { blog } from './assets/blog.js'
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+      <a href="#principios" data-i18n="nav.principles">Principios</a>
+      <a href="#catalogo" data-i18n="nav.catalog">Catálogo</a>
+      <a href="#sudokucraft-destacado">SudokuCraft</a>
+      <a href="#nosotros" data-i18n="nav.about">Sobre nosotros</a>
+      <a href="#donar" data-i18n="nav.donations">Donaciones</a>
+      <a href="#redes" data-i18n="nav.socials">Redes</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </div>
+  </header>
 
-        blog.init({
-            nav: 'body > div > header > nav',
-            article: 'main > article',
-            close: 'main > button',
-        })
-    </script>
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="hero.eyebrow">Estudio Independiente</div>
+            <h1 data-i18n-html="hero.title">Juegos puros.<br />Cero <span>publicidad</span>.</h1>
+            <p class="hero-lead" data-i18n-html="hero.lead">
+              Diseñamos videojuegos minimalistas, rápidos y pensados para respetar tu tiempo.
+              Construidos con flujos asistidos por IA e inspirados en la filosofía abierta de <strong>ArtCraft</strong>.
+            </p>
+            <div class="badge-row">
+              <span class="badge" data-i18n="hero.badgeAI">HECHO CON IA</span>
+              <span class="badge" data-i18n="hero.badgeAds">0 ANUNCIOS</span>
+              <span class="badge" data-i18n="hero.badgeTrackers">SIN TRACKERS</span>
+              <span class="badge" data-i18n="hero.badgeOffline">OFFLINE OK</span>
+            </div>
+            <div class="hero-ctas">
+              <a href="#catalogo" class="btn btn-primary" data-i18n="hero.ctaCatalog">Explorar catálogo</a>
+              <a href="#donar" class="btn btn-secondary" data-i18n="hero.ctaSupport">Apoyar el estudio</a>
+            </div>
+          </div>
+
+          <div class="snake-card" aria-label="Minijuego de la viborita">
+            <div class="snake-hud">
+              <span class="snake-title" id="snakeTitle">VIBORITA <span>·</span> MINI</span>
+              <div class="snake-scores">
+                <span>PTS <strong id="snakeScore">0</strong></span>
+                <span>MAX <strong id="snakeBest">0</strong></span>
+              </div>
+            </div>
+            <div class="snake-stage">
+              <canvas id="snakeCanvas" width="320" height="320"></canvas>
+              <div class="snake-overlay" id="snakeOverlay">
+                <strong id="snakeOverlayTitle">La Viborita</strong>
+                <small id="snakeOverlaySub">Flechas / WASD o botones</small>
+                <button class="btn btn-primary btn-sm" type="button" id="snakeStartBtn">Jugar</button>
+              </div>
+            </div>
+            <div class="snake-controls">
+              <small class="snake-hint" id="snakeHint">↑ ↓ ← → · WASD · ESPACIO para pausa</small>
+              <div class="snake-dpad" aria-label="Controles táctiles">
+                <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Arriba">▲</button>
+                <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Izquierda">◄</button>
+                <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Abajo">▼</button>
+                <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Derecha">►</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principios -->
+    <section class="section" id="principios">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="pillars.kicker">01 / Manifiesto</div>
+            <h2 data-i18n="pillars.title">Por qué existe GameCraft</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="pillars.subtitle">
+            Los juegos casuales se llenaron de banners, esperas artificiales y permisos innecesarios. Volvemos a lo esencial.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-index" data-i18n="pillars.p1.index">01 · SIN ANUNCIOS</div>
+            <h3 data-i18n="pillars.p1.title">Cero interrupciones</h3>
+            <p data-i18n="pillars.p1.desc">Nada de pop-ups entre partidas, nada de videos obligatorios para continuar, nada de trackers ocultos.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-index" data-i18n="pillars.p2.index">02 · MINIMALISMO</div>
+            <h3 data-i18n="pillars.p2.title">Diseño que respira</h3>
+            <p data-i18n="pillars.p2.desc">Interfaces oscuras de alto contraste, reglas claras desde el primer segundo y sesiones pensadas para descansar la mente.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-index" data-i18n="pillars.p3.index">03 · HECHO CON IA</div>
+            <h3 data-i18n="pillars.p3.title">Transparencia creativa</h3>
+            <p data-i18n="pillars.p3.desc">Combinamos criterio humano de diseño con herramientas de IA para iterar más rápido y mantener cada juego liviano y gratuito.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="catalog.kicker">02 / Catálogo</div>
+            <h2 data-i18n="catalog.title">La familia *Craft</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrar catálogo por estado">
+            <button class="filter-btn active" type="button" data-filter="todos" data-i18n="catalog.filterAll">Todos</button>
+            <button class="filter-btn" type="button" data-filter="disponible" data-i18n="catalog.filterAvailable">Disponible</button>
+            <button class="filter-btn" type="button" data-filter="desarrollo" data-i18n="catalog.filterProgress">En desarrollo</button>
+            <button class="filter-btn" type="button" data-filter="proximamente" data-i18n="catalog.filterSoon">Próximamente</button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Destacado: SudokuCraft -->
+    <section class="section" id="sudokucraft-destacado">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="spotlight.kicker">03 / Lanzamiento Destacado</div>
+            <h2 data-i18n="spotlight.title">Conocé SudokuCraft</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="spotlight.subtitle">
+            Nuestro primer título bajo el sistema modular *Craft: clásico, silencioso y pensado para jugar en modo oscuro sin distracciones.
+          </p>
+        </div>
+
+        <div class="spotlight-card">
+          <div class="spotlight-icon-wrap">
+            <img src="family-icons/sudokucraft-app-icon.svg" alt="Icono de la aplicación SudokuCraft" />
+          </div>
+          <div class="spotlight-content">
+            <div class="badge-row" style="margin-bottom: 14px;">
+              <span class="badge status-disponible" data-i18n="spotlight.badgeStatus">Disponible</span>
+              <span class="badge accent" data-i18n="spotlight.badgeAI">HECHO CON IA</span>
+              <span class="badge" data-i18n="spotlight.badgeAds">0 ANUNCIOS</span>
+            </div>
+            <h3>Sudoku<span>Craft</span></h3>
+            <p data-i18n="spotlight.desc">
+              Una app de sudoku minimalista que elimina menús saturados y publicidad invasiva.
+              Solo vos, la grilla, notas de lápiz fluidas y un acento ámbar cómodo para sesiones largas.
+            </p>
+            <ul class="feature-list">
+              <li data-i18n="spotlight.f1">Tableros 9×9 y múltiples dificultades</li>
+              <li data-i18n="spotlight.f2">Modo oscuro nativo de alto contraste</li>
+              <li data-i18n="spotlight.f3">Notas de lápiz y resaltado inteligente</li>
+              <li data-i18n="spotlight.f4">100% offline, sin cuentas ni trackers</li>
+            </ul>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" type="button" id="openSudokuModal" data-i18n="spotlight.ctaDetails">Ver ficha completa</button>
+              <a href="#donar" class="btn btn-secondary" data-i18n="spotlight.ctaSupport">Apoyar el desarrollo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre nosotros + Donaciones -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="about.kicker">04 / Sobre Nosotros</div>
+            <h2 data-i18n="about.title">Un taller indie con filosofía abierta</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="about.subtitle">
+            Inspirados en la propuesta de ArtCraft, construimos software recreativo honesto, modular y libre de ruido comercial.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p data-i18n-html="about.p1">
+              <strong>GameCraft</strong> nació con una idea simple: ¿qué pasaría si un estudio de videojuegos usara inteligencia artificial no para saturar tiendas de clones con publicidad, sino para hacer <strong>mejores juegos minimalistas, gratis y sin anuncios</strong>?
+            </p>
+            <p data-i18n-html="about.p2">
+              Al igual que ArtCraft replantea las herramientas creativas sin suscripciones asfixiantes, nosotros aplicamos el mismo criterio a cada juego de la familia <strong>*Craft</strong>: identidad visual coherente, foco total en la mecánica y respeto absoluto por el jugador.
+            </p>
+            <p data-i18n="about.p3">
+              La IA nos acelera en prototipado, código y pruebas; las decisiones de estética, ritmo, accesibilidad y propósito siempre pasan por criterio humano.
+            </p>
+
+            <div class="about-stats">
+              <div>
+                <div class="stat-num">0</div>
+                <div class="stat-label" data-i18n="about.statAds">ANUNCIOS</div>
+              </div>
+              <div>
+                <div class="stat-num">7</div>
+                <div class="stat-label" data-i18n="about.statGames">TÍTULOS *CRAFT</div>
+              </div>
+              <div>
+                <div class="stat-num">100%</div>
+                <div class="stat-label" data-i18n="about.statTrackers">SIN TRACKERS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="donate-card" id="donar">
+            <div class="eyebrow" style="margin-bottom: 10px;" data-i18n="donate.eyebrow">Donaciones voluntarias</div>
+            <h3 id="donateHeadline">Apoyá este nuevo camino</h3>
+            <p id="donateDesc"></p>
+
+            <div class="donate-buttons" id="donateButtons"></div>
+
+            <div class="alias-box">
+              <div>
+                <small id="aliasLabel">Alias / Cuenta</small>
+                <code id="aliasValue">gamecraft.uy</code>
+              </div>
+              <button class="btn btn-secondary btn-sm" type="button" id="copyAliasBtn" data-i18n="donate.copy">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Redes Sociales -->
+    <section class="section" id="redes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="socials.kicker">05 / Comunidad</div>
+            <h2 data-i18n="socials.title">Seguinos en redes</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="socials.subtitle">
+            Compartimos prototipos, el proceso de desarrollo con IA y cada nuevo lanzamiento sin anuncios.
+          </p>
+        </div>
+
+        <div class="socials-grid" id="socialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="faq.kicker">06 / Preguntas Frecuentes</div>
+            <h2 data-i18n="faq.title">Dudas rápidas</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button">
+              <span data-i18n="faq.q1">¿De verdad los juegos no tienen publicidad?</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="faq.a1">
+              Sí. Ningún juego de GameCraft incluye banners, anuncios intersticiales ni videos recompensados. El proyecto se sostiene mediante donaciones voluntarias de quienes lo disfrutan.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button">
+              <span data-i18n="faq.q2">¿Cómo usan inteligencia artificial en el desarrollo?</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="faq.a2">
+              Usamos IA como asistente de programación, prototipado de niveles, validación de reglas y exploración de ideas. Cada título se diseña, pule y prueba buscando una experiencia limpia y coherente.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button">
+              <span data-i18n="faq.q3">¿Funcionan sin conexión a internet?</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="faq.a3">
+              La mayoría de los juegos de la familia *Craft (empezando por SudokuCraft) están pensados para funcionar 100% offline y guardar tu progreso localmente en tu dispositivo.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button">
+              <span data-i18n="faq.q4">¿Puedo sugerir un nuevo juego o aportar al estudio?</span>
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer" id="faqA4">
+              Claro. Podés apoyar con una donación en cualquiera de los botones de arriba o escribirnos a <code id="faqEmail" style="font-family:var(--gc-font-mono); color:var(--gc-accent);">hola@gamecraft.studio</code> con tu idea para el próximo *Craft.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#inicio" class="brand-link" style="font-size:17px;">
+          <img src="logos/gamecraft-isotipo-dark.svg" alt="GameCraft" width="26" height="26" id="footerLogo" />
+          <strong class="brand-wordmark">Game<span>Craft</span></strong>
+        </a>
+        <div class="footer-links">
+          <a href="#catalogo" data-i18n="nav.catalog">Catálogo</a>
+          <a href="#nosotros" data-i18n="nav.about">Sobre nosotros</a>
+          <a href="#donar" data-i18n="nav.donate">Donar</a>
+          <a href="#redes" data-i18n="nav.socials">Redes</a>
+          <a href="brand-guide.html" data-i18n="footer.brandGuide">Guía de marca</a>
+        </div>
+        <div class="footer-meta" id="footerMeta">© 2026 GameCraft · Sin trackers · Inspirado en ArtCraft</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle de juego -->
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" id="closeModal" aria-label="Cerrar">×</button>
+      <div class="modal-head">
+        <img id="modalIcon" src="" alt="" />
+        <div>
+          <h3 id="modalTitle"></h3>
+          <div class="game-genre" id="modalMeta"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="badge-row" id="modalBadges" style="margin-bottom: 14px;"></div>
+        <p id="modalDesc"></p>
+        <ul class="modal-list" id="modalFeatures"></ul>
+        <div class="modal-controls" id="modalControls"></div>
+      </div>
+      <div class="modal-actions">
+        <span class="modal-note" id="modalNote"></span>
+        <a href="#donar" class="btn btn-primary btn-sm" id="modalCta">Apoyar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/games.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
+

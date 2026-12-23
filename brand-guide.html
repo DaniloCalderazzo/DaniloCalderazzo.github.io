@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameCraft — Guía de Identidad Visual</title>
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--gc-bg);
+      color: var(--gc-fg);
+      font-family: var(--gc-font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Topbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--gc-bg) 82%, transparent);
+      border-bottom: 1px solid var(--gc-border);
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gc-fg);
+      font-family: var(--gc-font-display);
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+    }
+    .brand-mini span { color: var(--gc-accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--gc-fg-muted);
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--gc-fg); }
+
+    .theme-btn {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: var(--gc-radius-pill);
+      border: 1px solid var(--gc-border);
+      background: var(--gc-panel);
+      color: var(--gc-fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--gc-accent-border);
+      color: var(--gc-accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--gc-border);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gc-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--gc-accent);
+    }
+    h1 {
+      font-family: var(--gc-font-display);
+      font-size: clamp(42px, 6vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+    h1 span { color: var(--gc-accent); }
+    .hero p {
+      font-size: 18px;
+      color: var(--gc-fg-muted);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: var(--gc-radius-sm);
+      border: 1px solid var(--gc-border);
+      background: var(--gc-panel);
+      color: var(--gc-fg-muted);
+    }
+    .badge.accent {
+      background: var(--gc-accent-soft);
+      border-color: var(--gc-accent-border);
+      color: var(--gc-accent);
+    }
+    .hero-card {
+      background: var(--gc-panel);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      box-shadow: var(--gc-shadow-md);
+    }
+    .hero-card img { width: 112px; height: 112px; }
+    .hero-card small {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      color: var(--gc-fg-subtle);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--gc-border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-family: var(--gc-font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-num {
+      font-family: var(--gc-font-mono);
+      font-size: 12px;
+      color: var(--gc-accent);
+      margin-right: 8px;
+    }
+    .section-desc {
+      color: var(--gc-fg-muted);
+      font-size: 14px;
+      max-width: 560px;
+    }
+
+    /* Logos Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .logo-tile {
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      overflow: hidden;
+      background: var(--gc-panel);
+    }
+    .logo-stage {
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .logo-stage.dark { background: #0E1014; }
+    .logo-stage.light { background: #F7F7F8; }
+    .logo-stage.amber { background: #F59E0B; }
+    .logo-stage img { max-width: 100%; max-height: 76px; }
+    .logo-meta {
+      padding: 12px 16px;
+      border-top: 1px solid var(--gc-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .logo-meta code {
+      font-family: var(--gc-font-mono);
+      color: var(--gc-fg-muted);
+      font-size: 11px;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .swatch {
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-md);
+      overflow: hidden;
+      background: var(--gc-panel);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      text-align: left;
+    }
+    .swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--gc-accent-border);
+    }
+    .swatch-color { height: 76px; width: 100%; }
+    .swatch-info { padding: 10px 12px; }
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: var(--gc-fg);
+    }
+    .swatch-hex {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      color: var(--gc-fg-muted);
+    }
+
+    /* Typography */
+    .type-card {
+      background: var(--gc-panel);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      padding: 24px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .type-label {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      color: var(--gc-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .type-family {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .type-meta {
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      color: var(--gc-fg-subtle);
+      margin-top: 4px;
+    }
+    .sample-display {
+      font-family: var(--gc-font-display);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .sample-sans {
+      font-family: var(--gc-font-sans);
+      font-size: 16px;
+      color: var(--gc-fg-muted);
+    }
+    .sample-mono {
+      font-family: var(--gc-font-mono);
+      font-size: 13px;
+      color: var(--gc-fg);
+      background: var(--gc-surface);
+      padding: 10px 14px;
+      border-radius: var(--gc-radius-sm);
+      border: 1px solid var(--gc-border);
+      display: inline-block;
+    }
+
+    /* Family *Craft */
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .family-card {
+      background: var(--gc-panel);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .family-card:hover {
+      border-color: var(--gc-accent-border);
+      transform: translateY(-2px);
+    }
+    .family-card img { width: 56px; height: 56px; flex-shrink: 0; }
+    .family-card h3 {
+      font-family: var(--gc-font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .family-card h3 span { color: var(--gc-accent); }
+    .family-card p {
+      font-size: 12px;
+      color: var(--gc-fg-muted);
+    }
+
+    /* UI Preview */
+    .ui-preview {
+      background: var(--gc-panel);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .game-card-mock {
+      background: var(--gc-bg);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .game-card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .game-card-title img { width: 42px; height: 42px; }
+    .btn-primary {
+      font-family: var(--gc-font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--gc-accent);
+      color: #0E1014;
+      border: none;
+      border-radius: var(--gc-radius-md);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--gc-accent-hover); }
+    .btn-ghost {
+      font-family: var(--gc-font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--gc-fg);
+      border: 1px solid var(--gc-border);
+      border-radius: var(--gc-radius-md);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--gc-border-strong); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gc-panel);
+      border: 1px solid var(--gc-accent-border);
+      color: var(--gc-fg);
+      font-family: var(--gc-font-mono);
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: var(--gc-radius-md);
+      box-shadow: var(--gc-shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--gc-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--gc-font-mono);
+      font-size: 11px;
+      color: var(--gc-fg-subtle);
+    }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3, .grid-2, .family-grid, .swatch-grid, .type-card, .ui-preview {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand-mini" href="#">
+        <img src="logos/gamecraft-isotipo-dark.svg" width="30" height="30" alt="GameCraft" />
+        Game<span>Craft</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#logos">Logos</a>
+        <a href="#colores">Color</a>
+        <a href="#tipografia">Tipografía</a>
+        <a href="#familia">Familia *Craft</a>
+        <a href="#ui">UI &amp; Badges</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button">TEMA: DARK</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Manual Interactivo de Marca · v1.0</div>
+        <h1>Game<span>Craft</span></h1>
+        <p>Juegos minimalistas. Sin publicidad. Hechos con IA. Una identidad técnica, oscura y modular inspirada en la filosofía abierta de <strong>ArtCraft</strong>.</p>
+        <div class="badge-row">
+          <span class="badge accent">HECHO CON IA</span>
+          <span class="badge">SIN PUBLICIDAD</span>
+          <span class="badge">DARK-MODE FIRST</span>
+          <span class="badge">MODULAR *CRAFT</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="logos/gamecraft-isotipo-dark.svg" alt="Isotipo GameCraft" />
+        <small>VIEWBOX 64×64 · ACENTO #F59E0B</small>
+      </div>
+    </div>
+
+    <section id="logos">
+      <div class="section-head">
+        <h2><span class="section-num">01</span>Sistema de Logo</h2>
+        <p class="section-desc">Monograma geométrico "G" construido como pieza modular con barra central ámbar que evoca un D-pad/gatillo de control.</p>
+      </div>
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="logo-tile">
+          <div class="logo-stage dark"><img src="logos/gamecraft-isotipo-dark.svg" alt="Isotipo Dark" /></div>
+          <div class="logo-meta"><strong>Isotipo Dark</strong><code>principal</code></div>
+        </div>
+        <div class="logo-tile">
+          <div class="logo-stage light"><img src="logos/gamecraft-isotipo-light.svg" alt="Isotipo Light" /></div>
+          <div class="logo-meta"><strong>Isotipo Light</strong><code>fondos claros</code></div>
+        </div>
+        <div class="logo-tile">
+          <div class="logo-stage amber"><img src="logos/gamecraft-isotipo-amber.svg" alt="Isotipo Ámbar" /></div>
+          <div class="logo-meta"><strong>Isotipo Ámbar</strong><code>destacado</code></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="logo-tile">
+          <div class="logo-stage dark"><img src="logos/gamecraft-lockup-dark.svg" alt="Lockup Dark" /></div>
+          <div class="logo-meta"><strong>Lockup Horizontal Dark</strong><code>gamecraft-lockup-dark.svg</code></div>
+        </div>
+        <div class="logo-tile">
+          <div class="logo-stage light"><img src="logos/gamecraft-lockup-light.svg" alt="Lockup Light" /></div>
+          <div class="logo-meta"><strong>Lockup Horizontal Light</strong><code>gamecraft-lockup-light.svg</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colores">
+      <div class="section-head">
+        <h2><span class="section-num">02</span>Paleta de Color</h2>
+        <p class="section-desc">Base monocromática grafito/carbón con un único acento cálido <strong>Ámbar Craft</strong>. Haz clic en cualquier tarjeta para copiar su código HEX.</p>
+      </div>
+      <div class="swatch-grid">
+        <button class="swatch" type="button" data-copy="#0E1014">
+          <div class="swatch-color" style="background:#0E1014;"></div>
+          <div class="swatch-info"><div class="swatch-name">Obsidiana (bg)</div><div class="swatch-hex">#0E1014</div></div>
+        </button>
+        <button class="swatch" type="button" data-copy="#14161A">
+          <div class="swatch-color" style="background:#14161A;"></div>
+          <div class="swatch-info"><div class="swatch-name">Grafito (panel)</div><div class="swatch-hex">#14161A</div></div>
+        </button>
+        <button class="swatch" type="button" data-copy="#262A33">
+          <div class="swatch-color" style="background:#262A33;"></div>
+          <div class="swatch-info"><div class="swatch-name">Borde Técnico</div><div class="swatch-hex">#262A33</div></div>
+        </button>
+        <button class="swatch" type="button" data-copy="#F4F4F5">
+          <div class="swatch-color" style="background:#F4F4F5;"></div>
+          <div class="swatch-info"><div class="swatch-name">Tinta Clara (fg)</div><div class="swatch-hex">#F4F4F5</div></div>
+        </button>
+        <button class="swatch" type="button" data-copy="#F59E0B">
+          <div class="swatch-color" style="background:#F59E0B;"></div>
+          <div class="swatch-info"><div class="swatch-name">Ámbar Craft</div><div class="swatch-hex">#F59E0B</div></div>
+        </button>
+      </div>
+    </section>
+
+    <section id="tipografia">
+      <div class="section-head">
+        <h2><span class="section-num">03</span>Tipografía</h2>
+        <p class="section-desc">Geométrica pura de alto impacto para el wordmark y títulos, acompañada de una monoespaciada técnica para etiquetas y versiones.</p>
+      </div>
+      <div class="type-card">
+        <div>
+          <div class="type-label">Display &amp; Wordmark</div>
+          <div class="type-family">Outfit</div>
+          <div class="type-meta">600 / 700 / 800 · -0.03em</div>
+        </div>
+        <div class="sample-display">Game<span style="color:var(--gc-accent)">Craft</span> — Minimal Play</div>
+      </div>
+      <div class="type-card">
+        <div>
+          <div class="type-label">Cuerpo &amp; UI</div>
+          <div class="type-family">Plus Jakarta Sans</div>
+          <div class="type-meta">400 / 500 / 600 / 700</div>
+        </div>
+        <div class="sample-sans">Diseñamos juegos breves, precisos y libres de interrupciones. Sin anuncios, sin rastreadores y potenciados por flujos creativos con IA.</div>
+      </div>
+      <div class="type-card">
+        <div>
+          <div class="type-label">Técnica &amp; Metadata</div>
+          <div class="type-family">JetBrains Mono</div>
+          <div class="type-meta">400 / 500 / 600 · uppercase tags</div>
+        </div>
+        <div><span class="sample-mono">v1.0.4 · 0 ADS · CRAFTED WITH AI</span></div>
+      </div>
+    </section>
+
+    <section id="familia">
+      <div class="section-head">
+        <h2><span class="section-num">04</span>Familia *Craft</h2>
+        <p class="section-desc">Arquitectura modular inspirada en el ecosistema de apps de ArtCraft. Cada género hereda la grilla 64×64, el contenedor grafito y el punto focal ámbar.</p>
+      </div>
+      <div class="family-grid">
+        <div class="family-card">
+          <img src="family-icons/puzzlecraft.svg" alt="PuzzleCraft" />
+          <div><h3>Puzzle<span>Craft</span></h3><p>Rompecabezas modulares y encastres.</p></div>
+        </div>
+        <div class="family-card">
+          <img src="family-icons/logiccraft.svg" alt="LogicCraft" />
+          <div><h3>Logic<span>Craft</span></h3><p>Lógica, nodos y deducción pura.</p></div>
+        </div>
+        <div class="family-card">
+          <img src="family-icons/driftcraft.svg" alt="DriftCraft" />
+          <div><h3>Drift<span>Craft</span></h3><p>Habilidad, trayectoria y precisión.</p></div>
+        </div>
+        <div class="family-card">
+          <img src="family-icons/arcadecraft.svg" alt="ArcadeCraft" />
+          <div><h3>Arcade<span>Craft</span></h3><p>Arcade minimalista de sesión corta.</p></div>
+        </div>
+        <div class="family-card">
+          <img src="family-icons/gridcraft.svg" alt="GridCraft" />
+          <div><h3>Grid<span>Craft</span></h3><p>Estrategia táctica sobre grilla.</p></div>
+        </div>
+        <div class="family-card">
+          <img src="family-icons/rhythmcraft.svg" alt="RhythmCraft" />
+          <div><h3>Rhythm<span>Craft</span></h3><p>Pulso, tiempo y ritmo visual.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ui">
+      <div class="section-head">
+        <h2><span class="section-num">05</span>UI &amp; Aplicación en Ficha de Juego</h2>
+        <p class="section-desc">Cómo conviven botones, badges de confianza y tipografía en el catálogo del estudio.</p>
+      </div>
+      <div class="ui-preview">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div>
+            <div class="type-label" style="margin-bottom:8px;">Badges obligatorios</div>
+            <div class="badge-row">
+              <span class="badge accent">HECHO CON IA</span>
+              <span class="badge">SIN PUBLICIDAD</span>
+              <span class="badge">OFFLINE OK</span>
+            </div>
+          </div>
+          <div>
+            <div class="type-label" style="margin-bottom:8px;">Botones principales</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-primary" type="button">Jugar ahora</button>
+              <button class="btn-ghost" type="button">Notas de versión</button>
+            </div>
+          </div>
+        </div>
+        <div class="game-card-mock">
+          <div class="game-card-top">
+            <div class="game-card-title">
+              <img src="family-icons/puzzlecraft.svg" alt="PuzzleCraft" />
+              <div>
+                <div style="font-family:var(--gc-font-display); font-weight:700; font-size:18px;">Puzzle<span style="color:var(--gc-accent)">Craft</span></div>
+                <div style="font-family:var(--gc-font-mono); font-size:11px; color:var(--gc-fg-subtle);">v1.2 · 5 min / partida</div>
+              </div>
+            </div>
+            <span class="badge accent">IA</span>
+          </div>
+          <p style="font-size:13px; color:var(--gc-fg-muted);">Encastra piezas geométricas en silencio. Sin temporizadores invasivos, sin anuncios ni compras ocultas.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge">0 ANUNCIOS</span>
+            <button class="btn-primary" type="button">Abrir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>GameCraft · Identidad Visual v1.0</span>
+    <span>Inspirado en ArtCraft · Tokens en tokens/brand-tokens.css</span>
+  </footer>
+
+  <div id="toast">Copiado</div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      toggle.textContent = `TEMA: ${next.toUpperCase()}`;
+    });
+
+    const toast = document.getElementById('toast');
+    let timer;
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy;
+        try { await navigator.clipboard.writeText(value); } catch {}
+        toast.textContent = `Copiado: ${value}`;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 1600);
+      });
+    });
+  </script>
+</body>
+</html>
