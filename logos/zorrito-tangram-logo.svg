@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-label="Zorrito Tangram Perfil">
+  <!-- Cola esponjosa enroscada atrás -->
+  <polygon points="34,98 15,80 28,62 42,84" fill="#D97706"/>
+  <polygon points="15,80 22,52 34,60 28,62" fill="#F59E0B"/>
+  <polygon points="22,52 36,38 35,58 28,62" fill="#F4F4F5"/>
+
+  <!-- Oreja trasera -->
+  <polygon points="57,33 64,13 71,31" fill="#D97706"/>
+  <!-- Oreja frontal -->
+  <polygon points="48,34 54,10 66,30" fill="#F59E0B"/>
+  <polygon points="52,31 55,18 61,29" fill="#14161A"/>
+
+  <!-- Lomo y cuerpo sentado (perfil elegante) -->
+  <polygon points="48,34 54,46 34,98 30,86" fill="#D97706"/>
+  <polygon points="54,46 70,48 64,100 34,98" fill="#F59E0B"/>
+  <!-- Base muslo / pata trasera -->
+  <polygon points="34,98 54,84 64,104 42,104" fill="#F4F4F5"/>
+  <polygon points="54,84 64,100 64,104" fill="#D4D4D8"/>
+
+  <!-- Pecho blanco estilizado -->
+  <polygon points="54,46 70,48 68,82 56,68" fill="#F4F4F5"/>
+  <!-- Pata delantera recta -->
+  <polygon points="62,74 70,74 73,104 64,104" fill="#E4E4E7"/>
+  <polygon points="62,74 68,74 66,104 64,104" fill="#F4F4F5"/>
+
+  <!-- Cabeza de perfil mirando a la derecha -->
+  <polygon points="48,34 68,28 73,42 54,46" fill="#F59E0B"/>
+  <polygon points="68,28 92,41 73,42" fill="#FBBF24"/>
+  <polygon points="54,46 73,42 92,41 68,49" fill="#F4F4F5"/>
+  <!-- Nariz y ojo sutil -->
+  <polygon points="88,39 94,41.5 87,43.5" fill="#0E1014"/>
+  <circle cx="67" cy="36.5" r="1.7" fill="#0E1014"/>
+</svg>
