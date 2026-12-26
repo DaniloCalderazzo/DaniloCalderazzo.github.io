@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorrito Tangram — Transición con Destello + Acceso 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0E1014;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 36px 24px 64px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #262A33;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #F59E0B;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #262A33;
+      background: #14161A;
+      color: #F4F4F5;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: rgba(245, 158, 11, 0.5); color: #F59E0B; }
+    .btn.primary {
+      background: #F59E0B;
+      border-color: #F59E0B;
+      color: #0E1014;
+    }
+    .btn.primary:hover { background: #FBBF24; color: #0E1014; }
+
+    /* Escenario principal */
+    .cinema {
+      background: #14161A;
+      border: 1px solid #262A33;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .cinema-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #71717A;
+    }
+    .phase-pill {
+      color: #F59E0B;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .stage {
+      background: #0E1014;
+      border: 1px solid #262A33;
+      border-radius: 14px;
+      height: 320px;
+      overflow: hidden;
+    }
+    .stage svg { width: 100%; height: 100%; display: block; }
+
+    /* ---------- ANIMACIÓN (7.2s): Camina -> Se sienta -> Destello -> Logo Tangram ---------- */
+    .leg-back-a, .leg-back-b, .leg-front-a, .leg-front-b {
+      transform-box: fill-box;
+      transform-origin: top center;
+    }
+    .fox-torso-pivot {
+      transform-box: fill-box;
+      transform-origin: 45% 85%;
+    }
+    .fox-tail-pivot {
+      transform-box: fill-box;
+      transform-origin: right center;
+    }
+    .fox-head-pivot {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+
+    /* Desplazamiento horizontal hasta el centro */
+    @keyframes foxWalkPath {
+      0%   { transform: translate(75px, 162px); opacity: 0; }
+      8%   { transform: translate(110px, 162px); opacity: 1; }
+      46%  { transform: translate(422px, 162px); opacity: 1; }
+      65%  { transform: translate(422px, 162px); opacity: 1; }
+      69%  { transform: translate(422px, 162px); opacity: 0; }
+      100% { transform: translate(422px, 162px); opacity: 0; }
+    }
+    /* Vaivén suave al caminar (se detiene al 46%) */
+    @keyframes foxWalkBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes strideA {
+      0%, 100% { transform: rotate(15deg); }
+      50% { transform: rotate(-15deg); }
+    }
+    @keyframes strideB {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+    }
+    /* Sentarse en el mismo lugar: la cadera baja, el torso se inclina hacia arriba */
+    @keyframes sitTorso {
+      0%, 46% { transform: rotate(0deg) translateY(0px); }
+      61%, 100% { transform: rotate(-30deg) translate(2px, 8px); }
+    }
+    @keyframes sitHeadCounter {
+      0%, 46% { transform: rotate(0deg) translate(0, 0); }
+      61%, 100% { transform: rotate(28deg) translate(0px, -1px); }
+    }
+    @keyframes sitTailCurl {
+      0%, 46% { transform: rotate(0deg); }
+      61%, 100% { transform: rotate(42deg) translate(8px, -10px); }
+    }
+    @keyframes sitBackLeg {
+      0%, 46% { transform: rotate(0deg) scaleY(1); }
+      61%, 100% { transform: rotate(52deg) scaleY(0.72) translate(6px, 4px); }
+    }
+    @keyframes sitFrontLeg {
+      0%, 46% { transform: rotate(0deg); }
+      61%, 100% { transform: rotate(24deg) translate(-2px, -4px); }
+    }
+
+    /* Destello ámbar en el centro */
+    @keyframes flashCore {
+      0%, 60% { opacity: 0; transform: scale(0.1); }
+      67%     { opacity: 0.95; transform: scale(1.15); }
+      74%     { opacity: 0.55; transform: scale(1.7); }
+      84%, 100% { opacity: 0; transform: scale(2.2); }
+    }
+    @keyframes flashRing {
+      0%, 61% { opacity: 0; transform: scale(0.2); stroke-width: 10px; }
+      68%     { opacity: 0.9; transform: scale(0.95); stroke-width: 4px; }
+      82%, 100% { opacity: 0; transform: scale(2.1); stroke-width: 0.5px; }
+    }
+    @keyframes sparkBurst {
+      0%, 62% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+      69%     { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1) rotate(90deg); }
+      82%, 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.45), calc(var(--dy) * 1.45)) scale(0.2) rotate(180deg); }
+    }
+
+    /* Logo Tangram emerge limpio justo desde el destello */
+    @keyframes logoFromFlash {
+      0%, 65% { opacity: 0; transform: translate(404px, 64px) scale(0.84); }
+      73%     { opacity: 1; transform: translate(404px, 64px) scale(1.04); }
+      82%, 100% { opacity: 1; transform: translate(404px, 64px) scale(1); }
+    }
+    @keyframes captionIn {
+      0%, 78% { opacity: 0; transform: translateY(8px); }
+      100%    { opacity: 1; transform: translateY(0); }
+    }
+
+    .playing #walkFox {
+      animation: foxWalkPath 7.2s cubic-bezier(.4, 0, .25, 1) forwards;
+    }
+    .playing #walkBob {
+      animation: foxWalkBob 0.72s ease-in-out 4.6;
+    }
+    .playing .leg-front-a,
+    .playing .leg-back-b {
+      animation: strideA 0.72s ease-in-out 4.6;
+    }
+    .playing .leg-front-b,
+    .playing .leg-back-a {
+      animation: strideB 0.72s ease-in-out 4.6;
+    }
+    .playing #sitTorso {
+      animation: sitTorso 7.2s cubic-bezier(.32, 0, .2, 1) forwards;
+    }
+    .playing #sitHead {
+      animation: sitHeadCounter 7.2s cubic-bezier(.32, 0, .2, 1) forwards;
+    }
+    .playing #sitTail {
+      animation: sitTailCurl 7.2s cubic-bezier(.32, 0, .2, 1) forwards;
+    }
+    .playing #backLegsGroup {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: sitBackLeg 7.2s cubic-bezier(.32, 0, .2, 1) forwards;
+    }
+    .playing #frontLegsGroup {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: sitFrontLeg 7.2s cubic-bezier(.32, 0, .2, 1) forwards;
+    }
+
+    .playing #flashCore {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flashCore 7.2s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .playing #flashRing {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flashRing 7.2s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .playing .spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparkBurst 7.2s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    .playing #tangramProfile {
+      animation: logoFromFlash 7.2s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+    .playing #brandCaption {
+      animation: captionIn 7.2s ease forwards;
+    }
+
+    /* Cards inferiores */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: #14161A;
+      border: 1px solid #262A33;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card p { font-size: 13px; color: #A1A1AA; }
+
+    .preview-box {
+      height: 170px;
+      border-radius: 12px;
+      border: 1px solid #262A33;
+      background: #0E1014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preview-box.light {
+      background: #F7F7F8;
+      border-color: #D4D4D8;
+    }
+
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sw {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A1A1AA;
+      background: #0E1014;
+      border: 1px solid #262A33;
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+    .sw i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">Mascota Oficial · Zorrito Tangram</div>
+        <h1>Camina → Se sienta → Destello → Logo</h1>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="replayBtn" type="button">▶ Repetir animación</button>
+        <button class="btn" id="skipBtn" type="button">Ver logo final</button>
+        <a class="btn" href="zorrito-3d.html">Abrir Estudio 3D (Three.js) ↗</a>
+      </div>
+    </div>
+
+    <div class="cinema playing" id="cinema">
+      <div class="cinema-top">
+        <span>INTRO CON DESTELLO (7.2s)</span>
+        <span class="phase-pill" id="phaseLabel">1. Caminando…</span>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 940 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="amberFlashGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FEF3C7" stop-opacity="1"/>
+              <stop offset="35%" stop-color="#F59E0B" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Línea de suelo -->
+          <line x1="80" y1="224" x2="860" y2="224" stroke="#262A33" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- 1) Zorrito caminando -> frena y se sienta en el lugar -->
+          <g id="walkFox" transform="translate(75,162)">
+            <g id="walkBob">
+              <!-- Torso que rota suavemente para sentarse -->
+              <g id="sitTorso" class="fox-torso-pivot">
+                <!-- Cola -->
+                <g id="sitTail" class="fox-tail-pivot">
+                  <polygon points="0,20 -36,10 -44,24 -12,30" fill="#F59E0B"/>
+                  <polygon points="-36,10 -52,6 -44,24" fill="#F4F4F5"/>
+                </g>
+                <!-- Patas traseras -->
+                <g id="backLegsGroup">
+                  <rect class="leg-back-a" x="4" y="30" width="5.5" height="27" rx="2.7" fill="#D97706"/>
+                  <rect class="leg-back-b" x="15" y="30" width="5.5" height="27" rx="2.7" fill="#F59E0B"/>
+                </g>
+                <!-- Patas delanteras -->
+                <g id="frontLegsGroup">
+                  <rect class="leg-front-a" x="40" y="30" width="5.5" height="27" rx="2.7" fill="#D97706"/>
+                  <rect class="leg-front-b" x="50" y="30" width="5.5" height="27" rx="2.7" fill="#F59E0B"/>
+                </g>
+                <!-- Cuerpo -->
+                <polygon points="0,20 52,16 60,32 6,36" fill="#F59E0B"/>
+                <polygon points="48,18 62,24 52,36" fill="#F4F4F5"/>
+                <!-- Cabeza con contrarrotación para mirar siempre al frente -->
+                <g id="sitHead" class="fox-head-pivot">
+                  <polygon points="48,17 62,2 72,14 60,26" fill="#F59E0B"/>
+                  <polygon points="62,2 84,17 72,14" fill="#FBBF24"/>
+                  <polygon points="56,19 72,14 84,17 64,25" fill="#F4F4F5"/>
+                  <polygon points="51,12 56,-5 63,8" fill="#F59E0B"/>
+                  <polygon points="54,10 57,0 60,8" fill="#14161A"/>
+                  <circle cx="83" cy="17" r="2" fill="#0E1014"/>
+                  <circle cx="67" cy="12.5" r="1.6" fill="#0E1014"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 2) Destello y chispas geométricas en el punto exacto de transformación -->
+          <g id="flashGroup">
+            <circle id="flashCore" cx="468" cy="154" r="76" fill="url(#amberFlashGrad)" opacity="0"/>
+            <circle id="flashRing" cx="468" cy="154" r="44" stroke="#FBBF24" stroke-width="6" fill="none" opacity="0"/>
+            <polygon class="spark" style="--dx:-72px;--dy:-52px" points="468,148 474,154 468,160 462,154" fill="#FEF3C7" opacity="0"/>
+            <polygon class="spark" style="--dx:76px;--dy:-48px" points="468,148 474,154 468,160 462,154" fill="#F59E0B" opacity="0"/>
+            <polygon class="spark" style="--dx:-64px;--dy:46px" points="468,148 474,154 468,160 462,154" fill="#F59E0B" opacity="0"/>
+            <polygon class="spark" style="--dx:66px;--dy:44px" points="468,148 474,154 468,160 462,154" fill="#FEF3C7" opacity="0"/>
+            <polygon class="spark" style="--dx:0px;--dy:-78px" points="468,148 474,154 468,160 462,154" fill="#FBBF24" opacity="0"/>
+            <polygon class="spark" style="--dx:-88px;--dy:2px" points="468,148 474,154 468,160 462,154" fill="#F4F4F5" opacity="0"/>
+            <polygon class="spark" style="--dx:88px;--dy:-2px" points="468,148 474,154 468,160 462,154" fill="#F4F4F5" opacity="0"/>
+          </g>
+
+          <!-- 3) Logo Tangram final de perfil -->
+          <g id="tangramProfile" opacity="0" transform="translate(404,64) scale(1.22)">
+            <polygon points="34,98 15,80 28,62 42,84" fill="#D97706"/>
+            <polygon points="15,80 22,52 34,60 28,62" fill="#F59E0B"/>
+            <polygon points="22,52 36,38 35,58 28,62" fill="#F4F4F5"/>
+            <polygon points="57,33 64,13 71,31" fill="#D97706"/>
+            <polygon points="48,34 54,10 66,30" fill="#F59E0B"/>
+            <polygon points="52,31 55,18 61,29" fill="#14161A"/>
+            <polygon points="48,34 54,46 34,98 30,86" fill="#D97706"/>
+            <polygon points="54,46 70,48 64,100 34,98" fill="#F59E0B"/>
+            <polygon points="34,98 54,84 64,104 42,104" fill="#F4F4F5"/>
+            <polygon points="54,84 64,100 64,104" fill="#D4D4D8"/>
+            <polygon points="54,46 70,48 68,82 56,68" fill="#F4F4F5"/>
+            <polygon points="62,74 70,74 73,104 64,104" fill="#E4E4E7"/>
+            <polygon points="62,74 68,74 66,104 64,104" fill="#F4F4F5"/>
+            <polygon points="48,34 68,28 73,42 54,46" fill="#F59E0B"/>
+            <polygon points="68,28 92,41 73,42" fill="#FBBF24"/>
+            <polygon points="54,46 73,42 92,41 68,49" fill="#F4F4F5"/>
+            <polygon points="88,39 94,41.5 87,43.5" fill="#0E1014"/>
+            <circle cx="67" cy="36.5" r="1.7" fill="#0E1014"/>
+          </g>
+
+          <text id="brandCaption" opacity="0" x="476" y="256" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="26" font-weight="700" letter-spacing="-0.03em" fill="#F4F4F5">FOXO<tspan fill="#F59E0B">LABS</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h2>Logo 2D · Fondo Claro</h2>
+        <div class="preview-box light" id="slot2d"></div>
+        <p>SVG embebido inline: se ve perfecto en cualquier navegador, icono o documento.</p>
+      </div>
+
+      <div class="card">
+        <h2>Modelo 3D Real · Three.js</h2>
+        <div class="preview-box">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#F59E0B;">LOW-POLY ARTICULADO + EXPORT .GLB</div>
+          <a class="btn primary" href="zorrito-3d.html">Abrir Estudio 3D ↗</a>
+        </div>
+        <p>Zorrito 3D real en <strong>Three.js</strong> con poses (parado, caminando, sentado), cámara 360°, wireframe y descarga en <code>.GLB</code> para juegos y videos.</p>
+      </div>
+
+      <div class="card">
+        <h2>Paleta del Zorrito</h2>
+        <div class="swatches">
+          <span class="sw"><i style="background:#F59E0B"></i>#F59E0B Pelaje</span>
+          <span class="sw"><i style="background:#FBBF24"></i>#FBBF24 Luz</span>
+          <span class="sw"><i style="background:#D97706"></i>#D97706 Sombra</span>
+          <span class="sw"><i style="background:#F4F4F5"></i>#F4F4F5 Pecho</span>
+          <span class="sw"><i style="background:#14161A"></i>#14161A Oreja</span>
+          <span class="sw"><i style="background:#0E1014"></i>#0E1014 Nariz</span>
+        </div>
+        <p>Coherente con la identidad dark-mode y ámbar para toda tu familia de juegos.</p>
+      </div>
+    </div>
+  </div>
+
+  <template id="foxProfileSvg">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="136" height="136" fill="none">
+      <polygon points="34,98 15,80 28,62 42,84" fill="#D97706"/>
+      <polygon points="15,80 22,52 34,60 28,62" fill="#F59E0B"/>
+      <polygon points="22,52 36,38 35,58 28,62" fill="#F4F4F5"/>
+      <polygon points="57,33 64,13 71,31" fill="#D97706"/>
+      <polygon points="48,34 54,10 66,30" fill="#F59E0B"/>
+      <polygon points="52,31 55,18 61,29" fill="#14161A"/>
+      <polygon points="48,34 54,46 34,98 30,86" fill="#D97706"/>
+      <polygon points="54,46 70,48 64,100 34,98" fill="#F59E0B"/>
+      <polygon points="34,98 54,84 64,104 42,104" fill="#F4F4F5"/>
+      <polygon points="54,84 64,100 64,104" fill="#D4D4D8"/>
+      <polygon points="54,46 70,48 68,82 56,68" fill="#F4F4F5"/>
+      <polygon points="62,74 70,74 73,104 64,104" fill="#E4E4E7"/>
+      <polygon points="62,74 68,74 66,104 64,104" fill="#F4F4F5"/>
+      <polygon points="48,34 68,28 73,42 54,46" fill="#F59E0B"/>
+      <polygon points="68,28 92,41 73,42" fill="#FBBF24"/>
+      <polygon points="54,46 73,42 92,41 68,49" fill="#F4F4F5"/>
+      <polygon points="88,39 94,41.5 87,43.5" fill="#0E1014"/>
+      <circle cx="67" cy="36.5" r="1.7" fill="#0E1014"/>
+    </svg>
+  </template>
+
+  <script>
+    document.getElementById('slot2d').appendChild(
+      document.getElementById('foxProfileSvg').content.cloneNode(true)
+    );
+
+    const cinema = document.getElementById('cinema');
+    const phaseLabel = document.getElementById('phaseLabel');
+    let timers = [];
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function playSequence() {
+      clearTimers();
+      document.getElementById('walkFox').style.opacity = '';
+      document.getElementById('tangramProfile').style.opacity = '';
+      document.getElementById('brandCaption').style.opacity = '';
+      cinema.classList.remove('playing');
+      void cinema.offsetWidth;
+      cinema.classList.add('playing');
+      phaseLabel.textContent = '1. Caminando…';
+      timers.push(setTimeout(() => { phaseLabel.textContent = '2. Se detiene y se sienta…'; }, 3300));
+      timers.push(setTimeout(() => { phaseLabel.textContent = '3. Destello de transformación…'; }, 4500));
+      timers.push(setTimeout(() => { phaseLabel.textContent = '✓ Logo listo'; }, 5800));
+    }
+
+    document.getElementById('replayBtn').addEventListener('click', playSequence);
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      clearTimers();
+      cinema.classList.remove('playing');
+      document.getElementById('walkFox').style.opacity = '0';
+      document.getElementById('tangramProfile').style.opacity = '1';
+      document.getElementById('brandCaption').style.opacity = '1';
+      phaseLabel.textContent = '✓ Logo final';
+    });
+
+    playSequence();
+  </script>
+</body>
+</html>
