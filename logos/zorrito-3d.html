@@ -19,12 +19,11 @@
     }
     #viewport { position: fixed; inset: 0; }
 
-    /* Overlay del destello + logo al final de la Intro */
     #introFlash {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(254, 243, 199, 0.92) 0%, rgba(245, 158, 11, 0.55) 28%, rgba(245, 158, 11, 0) 65%);
+      background: radial-gradient(circle at center, rgba(254, 243, 199, 0.92) 0%, rgba(245, 158, 11, 0.52) 28%, rgba(245, 158, 11, 0) 65%);
       opacity: 0;
       z-index: 6;
       transition: opacity 0.25s ease;
@@ -38,23 +37,22 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: radial-gradient(circle at center, rgba(14, 16, 20, 0.88) 0%, rgba(14, 16, 20, 0.65) 100%);
+      background: radial-gradient(circle at center, rgba(14, 16, 20, 0.9) 0%, rgba(14, 16, 20, 0.68) 100%);
       opacity: 0;
       z-index: 7;
       transition: opacity 0.55s ease;
     }
     #logoOverlay.show { opacity: 1; }
     #logoOverlay svg {
-      width: 150px;
-      height: 150px;
+      width: 144px;
+      height: 144px;
       filter: drop-shadow(0 12px 32px rgba(245, 158, 11, 0.28));
       transform: scale(0.92);
       transition: transform 0.6s cubic-bezier(.22,1,.36,1);
     }
     #logoOverlay.show svg { transform: scale(1); }
     .overlay-wordmark {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 700;
       letter-spacing: -0.03em;
       color: #F4F4F5;
@@ -74,18 +72,17 @@
       gap: 10px;
     }
 
-    /* UI superior */
     .topbar {
       position: fixed;
-      top: 16px;
-      left: 18px;
-      right: 18px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
       z-index: 12;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .panel {
@@ -94,29 +91,29 @@
       backdrop-filter: blur(10px);
       border: 1px solid #262A33;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .brand-title small {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.08em;
       color: #F59E0B;
       text-transform: uppercase;
     }
-    .brand-title strong { font-size: 15px; letter-spacing: -0.02em; }
+    .brand-title strong { font-size: 14px; letter-spacing: -0.02em; }
 
     .btn {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 500;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 7px 10px;
+      padding: 7px 9px;
       border-radius: 7px;
       border: 1px solid #262A33;
       background: #0E1014;
@@ -140,20 +137,23 @@
 
     .footer-hint {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #A1A1AA;
-      background: rgba(20, 22, 26, 0.78);
+      background: rgba(20, 22, 26, 0.8);
       backdrop-filter: blur(8px);
       border: 1px solid #262A33;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       pointer-events: none;
       white-space: nowrap;
       z-index: 10;
+    }
+    @media (max-width: 600px) {
+      .footer-hint { font-size: 9.5px; }
     }
   </style>
 </head>
@@ -193,39 +193,38 @@
   <div class="topbar">
     <div class="panel">
       <div class="brand-title">
-        <small>Three.js Local · Sin CORS</small>
+        <small>Three.js · Low-Poly v2</small>
         <strong>Foxo Games · Zorrito 3D</strong>
       </div>
     </div>
 
     <div class="panel">
-      <button class="btn primary" id="introBtn" type="button">▶ Intro Animada</button>
+      <button class="btn primary" id="introBtn" type="button">▶ Intro</button>
       <button class="btn active" data-pose="walk" type="button">Caminar</button>
       <button class="btn" data-pose="stand" type="button">Parado</button>
       <button class="btn" data-pose="sit" type="button">Sentado</button>
-      <button class="btn" id="wireBtn" type="button">Wireframe</button>
-      <button class="btn" id="spinBtn" type="button">Giro 360°</button>
+      <button class="btn" id="wireBtn" type="button">Wire</button>
+      <button class="btn" id="spinBtn" type="button">360°</button>
       <button class="btn" id="bgBtn" type="button">Claro</button>
       <button class="btn" id="exportBtn" type="button">↓ .GLB</button>
     </div>
   </div>
 
-  <div class="footer-hint">Arrastrá para rotar · Rueda para zoom · Modelo esculpido low-poly exportable (.GLB)</div>
+  <div class="footer-hint">Arrastrá para rotar · Pellizcá/rueda para zoom</div>
 
-  <!-- Scripts locales: 100% funcional en file:// sin internet ni CORS -->
   <script src="./lib/three.min.js"></script>
   <script src="./lib/OrbitControls.js"></script>
   <script src="./lib/GLTFExporter.js"></script>
   <script>
     window.addEventListener('error', (e) => {
       const box = document.getElementById('errBox') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'errBox' }));
-      box.style.cssText = 'position:fixed;inset:80px 24px auto;z-index:99;background:#1A1D23;border:1px solid #F87171;color:#F4F4F5;padding:16px;border-radius:12px;font-family:monospace;font-size:12px;white-space:pre-wrap;';
-      box.textContent = 'Error en visor 3D:\n' + (e.message || e.error) + (e.filename ? '\nArchivo: ' + e.filename : '');
+      box.style.cssText = 'position:fixed;inset:80px 18px auto;z-index:99;background:#1A1D23;border:1px solid #F87171;color:#F4F4F5;padding:14px;border-radius:12px;font-family:monospace;font-size:12px;white-space:pre-wrap;';
+      box.textContent = 'Error en visor 3D:\n' + (e.message || e.error);
     });
+
     (function () {
-      if (typeof THREE === 'undefined') {
-        throw new Error('No se cargó Three.js (./lib/three.min.js). Abrí este archivo con doble clic desde el Explorador de Windows en Chrome o Edge.');
-      }
+      if (typeof THREE === 'undefined') throw new Error('No se cargó Three.js local.');
+
       const container = document.getElementById('viewport');
       const flashEl = document.getElementById('introFlash');
       const logoOverlay = document.getElementById('logoOverlay');
@@ -235,7 +234,7 @@
       scene.fog = new THREE.Fog(0x0E1014, 11, 24);
 
       const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(3.8, 2.1, 5.2);
+      camera.position.set(3.4, 1.9, 4.4);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -247,44 +246,46 @@
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
-      controls.target.set(0, 0.92, 0);
-      controls.minDistance = 2.4;
+      controls.target.set(0, 0.78, 0);
+      controls.minDistance = 2.0;
       controls.maxDistance = 12;
 
-      // Iluminación cinematográfica
-      scene.add(new THREE.HemisphereLight(0xFFFBEB, 0x1A1D23, 0.95));
-      const key = new THREE.DirectionalLight(0xFFF4DC, 1.9);
-      key.position.set(5, 8, 6);
+      // Iluminación equilibrada para tonos naranja-ámbar reales (sin quemar a amarillo)
+      scene.add(new THREE.HemisphereLight(0xFFFFFF, 0x222630, 0.85));
+
+      const key = new THREE.DirectionalLight(0xFFFFFF, 1.25);
+      key.position.set(4.5, 7, 5);
       key.castShadow = true;
       key.shadow.mapSize.set(1024, 1024);
       scene.add(key);
 
-      const rim = new THREE.DirectionalLight(0xF59E0B, 0.95);
+      const rim = new THREE.DirectionalLight(0xF59E0B, 0.65);
       rim.position.set(-5, 3, -4);
       scene.add(rim);
 
-      const fill = new THREE.DirectionalLight(0x93C5FD, 0.35);
-      fill.position.set(-3, 2, 5);
+      const fill = new THREE.DirectionalLight(0xDCE8FF, 0.42);
+      fill.position.set(-3, 2, 4);
       scene.add(fill);
 
       // Piso minimalista
-      const floorMat = new THREE.MeshStandardMaterial({ color: 0x14161A, roughness: 0.92, metalness: 0.04 });
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x14161A, roughness: 0.92, metalness: 0.03 });
       const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 48), floorMat);
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
       scene.add(floor);
 
-      const grid = new THREE.GridHelper(18, 28, 0x262A33, 0x191C22);
-      grid.position.y = 0.004;
+      const grid = new THREE.GridHelper(18, 28, 0x262A33, 0x1A1D23);
+      grid.position.y = 0.003;
       scene.add(grid);
 
-      // Materiales low-poly con flatShading
-      const matAmber = new THREE.MeshStandardMaterial({ color: 0xF59E0B, flatShading: true, roughness: 0.62 });
-      const matGold = new THREE.MeshStandardMaterial({ color: 0xFBBF24, flatShading: true, roughness: 0.58 });
-      const matDeep = new THREE.MeshStandardMaterial({ color: 0xD97706, flatShading: true, roughness: 0.68 });
-      const matWhite = new THREE.MeshStandardMaterial({ color: 0xF4F4F5, flatShading: true, roughness: 0.72 });
-      const matDark = new THREE.MeshStandardMaterial({ color: 0x14161A, flatShading: true, roughness: 0.78 });
-      const allMats = [matAmber, matGold, matDeep, matWhite, matDark];
+      // Paleta ámbar zorro más rica y cálida
+      const matFox    = new THREE.MeshStandardMaterial({ color: 0xE07A16, flatShading: true, roughness: 0.72 });
+      const matFoxLit = new THREE.MeshStandardMaterial({ color: 0xF59E0B, flatShading: true, roughness: 0.68 });
+      const matFoxDip = new THREE.MeshStandardMaterial({ color: 0xB45309, flatShading: true, roughness: 0.75 });
+      const matCream  = new THREE.MeshStandardMaterial({ color: 0xF4F1EC, flatShading: true, roughness: 0.78 });
+      const matDark   = new THREE.MeshStandardMaterial({ color: 0x1B1D24, flatShading: true, roughness: 0.55 });
+      const matGloss  = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.1, emissive: 0xFFFFFF, emissiveIntensity: 0.35 });
+      const allMats = [matFox, matFoxLit, matFoxDip, matCream, matDark];
 
       function mk(geo, mat) {
         const m = new THREE.Mesh(geo, mat);
@@ -293,211 +294,224 @@
         return m;
       }
 
-      // ---------- ZORRITO LOW-POLY ESCULPIDO (MÁS POLÍGONOS) ----------
+      // ---------- ZORRITO LOW-POLY TIERNO v2 ----------
       const fox = new THREE.Group();
-      fox.name = 'FoxoGames_Zorrito3D';
+      fox.name = 'FoxoGames_Zorrito3D_v2';
       scene.add(fox);
 
+      // Base del torso cuando está parado: las patas miden 0.67 de hip al suelo + hip.y = -0.18 => 0.85 exacto!
+      const STAND_Y = 0.85;
       const bodyPivot = new THREE.Group();
-      bodyPivot.position.set(0, 0.98, 0);
+      bodyPivot.position.set(0, STAND_Y, 0);
       fox.add(bodyPivot);
 
-      // Torso esculpido (cápsula facetada / lathe)
+      // Torso estilizado y redondeado (Lathe low-poly)
       const torsoProfile = [
-        new THREE.Vector2(0.01, -0.78),
-        new THREE.Vector2(0.28, -0.66),
-        new THREE.Vector2(0.36, -0.25),
-        new THREE.Vector2(0.30, 0.16),
-        new THREE.Vector2(0.42, 0.54),
-        new THREE.Vector2(0.32, 0.78),
-        new THREE.Vector2(0.01, 0.85)
+        new THREE.Vector2(0.01, -0.68),
+        new THREE.Vector2(0.28, -0.58),
+        new THREE.Vector2(0.32, -0.22),
+        new THREE.Vector2(0.29,  0.14),
+        new THREE.Vector2(0.36,  0.48),
+        new THREE.Vector2(0.26,  0.66),
+        new THREE.Vector2(0.01,  0.72)
       ];
-      const torsoGeo = new THREE.LatheGeometry(torsoProfile, 7);
+      const torsoGeo = new THREE.LatheGeometry(torsoProfile, 9);
       torsoGeo.rotateZ(-Math.PI / 2);
-      const torso = mk(torsoGeo, matAmber);
-      torso.scale.set(1.0, 0.92, 0.86);
+      const torso = mk(torsoGeo, matFox);
+      torso.scale.set(1.0, 0.94, 0.86);
       bodyPivot.add(torso);
 
-      // Lomo superior con ligera luz dorada
-      const spineGeo = new THREE.CylinderGeometry(0.18, 0.24, 1.05, 6);
-      spineGeo.rotateZ(-Math.PI / 2);
-      const spine = mk(spineGeo, matGold);
-      spine.position.set(0.05, 0.22, 0);
-      spine.scale.set(1, 0.55, 0.85);
-      bodyPivot.add(spine);
-
-      // Pecho blanco esponjoso
-      const chestGeo = new THREE.DodecahedronGeometry(0.35, 0);
-      const chest = mk(chestGeo, matWhite);
-      chest.position.set(0.62, -0.04, 0);
+      // Pancita / pecho crema suave
+      const chest = mk(new THREE.SphereGeometry(0.31, 8, 6), matCream);
+      chest.position.set(0.46, -0.05, 0);
       chest.scale.set(0.95, 1.05, 0.88);
       bodyPivot.add(chest);
 
-      // Cuello grácil
+      const belly = mk(new THREE.SphereGeometry(0.27, 8, 6), matCream);
+      belly.position.set(0.02, -0.18, 0);
+      belly.scale.set(1.75, 0.6, 0.85);
+      bodyPivot.add(belly);
+
+      // Cuello suave
       const neckPivot = new THREE.Group();
-      neckPivot.position.set(0.58, 0.22, 0);
+      neckPivot.position.set(0.48, 0.18, 0);
       bodyPivot.add(neckPivot);
 
-      const neckGeo = new THREE.CylinderGeometry(0.2, 0.29, 0.52, 6);
-      const neck = mk(neckGeo, matAmber);
-      neck.position.set(0.14, 0.2, 0);
-      neck.rotation.z = -0.35;
+      const neck = mk(new THREE.CylinderGeometry(0.21, 0.27, 0.34, 8), matFox);
+      neck.position.set(0.09, 0.13, 0);
+      neck.rotation.z = -0.3;
       neckPivot.add(neck);
 
-      // Cabeza facetada
+      // Cabeza linda y proporcionada (redondeada facetada, estilo mascot)
       const headPivot = new THREE.Group();
-      headPivot.position.set(0.26, 0.42, 0);
+      headPivot.position.set(0.18, 0.30, 0);
       neckPivot.add(headPivot);
 
-      const skullGeo = new THREE.DodecahedronGeometry(0.37, 0);
-      const skull = mk(skullGeo, matAmber);
-      skull.scale.set(1.12, 0.92, 0.98);
-      skull.position.set(0.08, 0.14, 0);
+      const skull = mk(new THREE.SphereGeometry(0.38, 10, 8), matFoxLit);
+      skull.scale.set(1.04, 0.92, 1.08);
+      skull.position.set(0.08, 0.18, 0);
       headPivot.add(skull);
 
-      // Mejillas angulares blancas (look clásico de zorro origami/low-poly)
+      // Frente ligeramente más definida
+      const forehead = mk(new THREE.SphereGeometry(0.28, 8, 6), matFox);
+      forehead.scale.set(0.95, 0.72, 0.96);
+      forehead.position.set(0.16, 0.31, 0);
+      headPivot.add(forehead);
+
+      // Mejillas crema suaves e integradas (CERO púas afiladas)
       function makeCheek(side) {
-        const g = new THREE.ConeGeometry(0.22, 0.46, 4);
-        g.rotateX(side * Math.PI / 2);
-        const m = mk(g, matWhite);
-        m.position.set(0.12, 0.02, side * 0.29);
-        m.rotation.y = side * -0.25;
-        m.scale.set(1.25, 0.72, 1);
-        return m;
+        const c = mk(new THREE.SphereGeometry(0.25, 8, 6), matCream);
+        c.position.set(0.20, 0.05, side * 0.19);
+        c.scale.set(1.08, 0.74, 0.88);
+        return c;
       }
       headPivot.add(makeCheek(1), makeCheek(-1));
 
-      // Hocico fino y estilizado
-      const snoutTopGeo = new THREE.ConeGeometry(0.2, 0.58, 5);
-      snoutTopGeo.rotateZ(-Math.PI / 2);
-      const snoutTop = mk(snoutTopGeo, matGold);
-      snoutTop.position.set(0.55, 0.12, 0);
-      snoutTop.scale.set(1, 0.7, 0.85);
-      headPivot.add(snoutTop);
+      // Hocico corto, dulce y redondeado
+      const muzzleTopGeo = new THREE.CylinderGeometry(0.10, 0.19, 0.30, 7);
+      muzzleTopGeo.rotateZ(-Math.PI / 2);
+      const muzzleTop = mk(muzzleTopGeo, matFoxLit);
+      muzzleTop.position.set(0.47, 0.11, 0);
+      muzzleTop.scale.set(1, 0.78, 0.95);
+      headPivot.add(muzzleTop);
 
-      const jawGeo = new THREE.ConeGeometry(0.16, 0.5, 5);
-      jawGeo.rotateZ(-Math.PI / 2);
-      const jaw = mk(jawGeo, matWhite);
-      jaw.position.set(0.52, 0.02, 0);
-      jaw.scale.set(1, 0.55, 0.82);
-      headPivot.add(jaw);
+      const muzzleBot = mk(new THREE.SphereGeometry(0.16, 7, 6), matCream);
+      muzzleBot.position.set(0.42, 0.03, 0);
+      muzzleBot.scale.set(1.25, 0.62, 0.9);
+      headPivot.add(muzzleBot);
 
-      // Nariz
-      const nose = mk(new THREE.OctahedronGeometry(0.075, 0), matDark);
-      nose.position.set(0.84, 0.12, 0);
+      // Naricita tierna redondeada
+      const nose = mk(new THREE.SphereGeometry(0.068, 7, 6), matDark);
+      nose.scale.set(0.85, 0.78, 1.05);
+      nose.position.set(0.62, 0.10, 0);
       headPivot.add(nose);
 
-      // Ojos expresivos
-      const eyeGeo = new THREE.OctahedronGeometry(0.055, 0);
-      const eyeL = mk(eyeGeo, matDark);
-      eyeL.position.set(0.38, 0.21, 0.22);
-      const eyeR = mk(eyeGeo, matDark);
-      eyeR.position.set(0.38, 0.21, -0.22);
-      headPivot.add(eyeL, eyeR);
-
-      // Orejas esbeltas con interior oscuro
-      function makeEar(z) {
+      // Ojos grandes, expresivos y con brillo blanco (le dan alma!)
+      function makeEye(side) {
         const g = new THREE.Group();
-        const outer = mk(new THREE.ConeGeometry(0.17, 0.56, 4), matAmber);
-        outer.rotation.y = Math.PI / 4;
-        const inner = mk(new THREE.ConeGeometry(0.09, 0.34, 4), matDark);
-        inner.position.set(0.07, -0.02, 0);
-        inner.rotation.y = Math.PI / 4;
-        g.add(outer, inner);
-        g.position.set(-0.02, 0.56, z);
-        g.rotation.z = -0.14;
-        g.rotation.x = z > 0 ? 0.12 : -0.12;
+        const iris = mk(new THREE.SphereGeometry(0.072, 8, 6), matDark);
+        iris.scale.set(0.75, 1.05, 0.92);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.023, 6, 5), matGloss);
+        glint.position.set(0.045, 0.028, side * 0.015);
+        g.add(iris, glint);
+        g.position.set(0.37, 0.21, side * 0.21);
+        g.rotation.y = side * 0.28;
         return g;
       }
-      const earL = makeEar(0.21);
-      const earR = makeEar(-0.21);
-      headPivot.add(earL, earR);
+      headPivot.add(makeEye(1), makeEye(-1));
 
-      // Cola articulada de 3 tramos (esponjosa y elegante)
+      // Orejas triangulares lindas con base ancha
+      function makeEar(side) {
+        const g = new THREE.Group();
+        const outer = mk(new THREE.ConeGeometry(0.17, 0.44, 5), matFox);
+        outer.scale.set(0.82, 1, 1.05);
+        const inner = mk(new THREE.ConeGeometry(0.10, 0.28, 5), matDark);
+        inner.position.set(0.045, -0.02, 0);
+        inner.scale.set(0.75, 1, 0.9);
+        const tip = mk(new THREE.ConeGeometry(0.08, 0.14, 5), matDark);
+        tip.position.set(0, 0.16, 0);
+        g.add(outer, inner, tip);
+        g.position.set(0.02, 0.56, side * 0.22);
+        g.rotation.z = -0.10;
+        g.rotation.x = side * 0.22;
+        return g;
+      }
+      headPivot.add(makeEar(1), makeEar(-1));
+
+      // Cola esponjosa de 3 tramos
       const tailPivot = new THREE.Group();
-      tailPivot.position.set(-0.72, 0.08, 0);
+      tailPivot.position.set(-0.62, 0.04, 0);
       bodyPivot.add(tailPivot);
 
-      const t1 = mk(new THREE.CylinderGeometry(0.24, 0.15, 0.52, 6), matDeep);
-      t1.rotation.z = Math.PI / 2.4;
-      t1.position.set(-0.22, 0.08, 0);
+      const t1 = mk(new THREE.CylinderGeometry(0.22, 0.14, 0.44, 7), matFoxDip);
+      t1.rotation.z = Math.PI / 2.3;
+      t1.position.set(-0.19, 0.06, 0);
       tailPivot.add(t1);
 
       const tailMid = new THREE.Group();
-      tailMid.position.set(-0.46, 0.18, 0);
+      tailMid.position.set(-0.39, 0.14, 0);
       tailPivot.add(tailMid);
 
-      const t2 = mk(new THREE.CylinderGeometry(0.28, 0.24, 0.58, 6), matAmber);
+      const t2 = mk(new THREE.CylinderGeometry(0.26, 0.22, 0.50, 7), matFox);
       t2.rotation.z = Math.PI / 2.05;
-      t2.position.set(-0.26, 0.04, 0);
+      t2.position.set(-0.22, 0.03, 0);
       tailMid.add(t2);
 
       const tailTipPivot = new THREE.Group();
-      tailTipPivot.position.set(-0.54, 0.06, 0);
+      tailTipPivot.position.set(-0.46, 0.04, 0);
       tailMid.add(tailTipPivot);
 
-      const t3 = mk(new THREE.ConeGeometry(0.25, 0.62, 6), matWhite);
-      t3.rotation.z = Math.PI / 1.95;
-      t3.position.set(-0.28, 0.02, 0);
+      const t3 = mk(new THREE.ConeGeometry(0.24, 0.50, 7), matCream);
+      t3.rotation.z = Math.PI / 1.98;
+      t3.position.set(-0.24, 0.01, 0);
       tailTipPivot.add(t3);
 
-      // 4 Patas articuladas de 2 segmentos
+      // Patas articuladas de 2 segmentos (longitud total hip->piso = 0.67)
       function makeLeg(x, z, matUpper) {
         const hip = new THREE.Group();
-        hip.position.set(x, -0.22, z);
+        hip.position.set(x, -0.18, z);
 
-        const upper = mk(new THREE.CylinderGeometry(0.11, 0.085, 0.42, 6), matUpper);
-        upper.position.y = -0.2;
+        const upper = mk(new THREE.CylinderGeometry(0.115, 0.085, 0.36, 7), matUpper);
+        upper.position.y = -0.17;
         hip.add(upper);
 
         const knee = new THREE.Group();
-        knee.position.y = -0.38;
+        knee.position.y = -0.34;
         hip.add(knee);
 
-        const lower = mk(new THREE.CylinderGeometry(0.08, 0.065, 0.38, 6), matDark);
-        lower.position.y = -0.18;
+        const lower = mk(new THREE.CylinderGeometry(0.082, 0.068, 0.32, 7), matDark);
+        lower.position.y = -0.15;
         knee.add(lower);
 
-        const paw = mk(new THREE.BoxGeometry(0.22, 0.1, 0.15), matDark);
-        paw.position.set(0.05, -0.36, 0);
+        const paw = mk(new THREE.SphereGeometry(0.095, 7, 6), matDark);
+        paw.scale.set(1.25, 0.56, 0.85);
+        paw.position.set(0.04, -0.29, 0);
         knee.add(paw);
 
         bodyPivot.add(hip);
-        return { hip, knee };
+        return { hip, knee, paw };
       }
 
-      const legFL = makeLeg(0.5, 0.21, matAmber);
-      const legFR = makeLeg(0.5, -0.21, matDeep);
-      const legBL = makeLeg(-0.48, 0.22, matDeep);
-      const legBR = makeLeg(-0.48, -0.22, matAmber);
+      const legFL = makeLeg(0.42,  0.20, matFox);
+      const legFR = makeLeg(0.42, -0.20, matFoxDip);
+      const legBL = makeLeg(-0.42,  0.21, matFoxDip);
+      const legBR = makeLeg(-0.42, -0.21, matFox);
+      const allPaws = [legFL.paw, legFR.paw, legBL.paw, legBR.paw];
 
-      // ---------- Sistema de partículas 3D para el destello ----------
+      // Auto-suelo exacto: asegura que ninguna pata se hunda jamás bajo y = 0
+      const tmpBox = new THREE.Box3();
+      function clampToFloor() {
+        fox.updateMatrixWorld(true);
+        let minY = Infinity;
+        for (const p of allPaws) {
+          tmpBox.setFromObject(p);
+          if (tmpBox.min.y < minY) minY = tmpBox.min.y;
+        }
+        tmpBox.setFromObject(torso);
+        if (tmpBox.min.y < minY) minY = tmpBox.min.y;
+        if (Number.isFinite(minY)) {
+          bodyPivot.position.y -= minY;
+        }
+      }
+
+      // ---------- Partículas 3D del destello ----------
       const SPARK_COUNT = 120;
       const sparkGeo = new THREE.BufferGeometry();
       const sparkPos = new Float32Array(SPARK_COUNT * 3);
       const sparkVel = [];
       for (let i = 0; i < SPARK_COUNT; i++) {
-        sparkPos[i * 3] = 0;
-        sparkPos[i * 3 + 1] = 1.0;
-        sparkPos[i * 3 + 2] = 0;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(2 * Math.random() - 1);
-        const speed = 1.8 + Math.random() * 3.8;
+        const speed = 1.6 + Math.random() * 3.4;
         sparkVel.push({
           x: Math.sin(phi) * Math.cos(theta) * speed,
-          y: Math.cos(phi) * speed * 0.75 + 0.8,
+          y: Math.cos(phi) * speed * 0.7 + 0.9,
           z: Math.sin(phi) * Math.sin(theta) * speed
         });
       }
       sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-      const sparkMat = new THREE.PointsMaterial({
-        color: 0xFBBF24,
-        size: 0.14,
-        transparent: true,
-        opacity: 0
-      });
-      const sparks = new THREE.Points(sparkGeo, sparkMat);
-      scene.add(sparks);
+      const sparkMat = new THREE.PointsMaterial({ color: 0xFBBF24, size: 0.13, transparent: true, opacity: 0 });
+      scene.add(new THREE.Points(sparkGeo, sparkMat));
 
       let burstActive = false;
       let burstTime = 0;
@@ -505,7 +519,7 @@
         const arr = sparkGeo.attributes.position.array;
         for (let i = 0; i < SPARK_COUNT; i++) {
           arr[i * 3] = fox.position.x;
-          arr[i * 3 + 1] = 1.05;
+          arr[i * 3 + 1] = 0.85;
           arr[i * 3 + 2] = fox.position.z;
         }
         sparkGeo.attributes.position.needsUpdate = true;
@@ -514,7 +528,7 @@
         burstTime = 0;
       }
 
-      // ---------- Control de poses e Intro animada ----------
+      // ---------- Poses (con piernas DOBLADAS y apoyadas sobre el piso) ----------
       let pose = 'walk';
       let autoSpin = false;
       let lightBg = false;
@@ -525,58 +539,70 @@
 
       function applyPose(targetPose, t, lerpAmt) {
         if (targetPose === 'walk') {
-          const s = Math.sin(t * 4.2);
+          const s = Math.sin(t * 4.0);
           bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0, lerpAmt);
-          bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, 0.98 + Math.abs(s) * 0.055, lerpAmt);
-          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, 0.04 * Math.sin(t * 4.2), lerpAmt);
-          headPivot.rotation.z = THREE.MathUtils.lerp(headPivot.rotation.z, -0.03 * Math.sin(t * 4.2), lerpAmt);
-          tailPivot.rotation.y = Math.sin(t * 2.8) * 0.25;
-          tailMid.rotation.y = Math.sin(t * 2.8 - 0.7) * 0.28;
-          tailTipPivot.rotation.y = Math.sin(t * 2.8 - 1.4) * 0.22;
-          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, 0.08, lerpAmt);
+          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, 0.04 * Math.sin(t * 4.0), lerpAmt);
+          headPivot.rotation.z = THREE.MathUtils.lerp(headPivot.rotation.z, -0.02 * Math.sin(t * 4.0), lerpAmt);
+          tailPivot.rotation.y = Math.sin(t * 2.8) * 0.24;
+          tailMid.rotation.y = Math.sin(t * 2.8 - 0.7) * 0.26;
+          tailTipPivot.rotation.y = Math.sin(t * 2.8 - 1.4) * 0.20;
+          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, 0.14, lerpAmt);
 
-          legFL.hip.rotation.z = s * 0.42;
-          legFL.knee.rotation.z = Math.max(0, -s) * 0.35;
-          legBR.hip.rotation.z = s * 0.42;
-          legBR.knee.rotation.z = Math.max(0, -s) * 0.25;
-
-          legFR.hip.rotation.z = -s * 0.42;
-          legFR.knee.rotation.z = Math.max(0, s) * 0.35;
-          legBL.hip.rotation.z = -s * 0.42;
-          legBL.knee.rotation.z = Math.max(0, s) * 0.25;
+          legFL.hip.rotation.z = s * 0.38;
+          legFL.knee.rotation.z = Math.max(0, -s) * 0.34;
+          legBR.hip.rotation.z = s * 0.38;
+          legBR.knee.rotation.z = Math.max(0, -s) * 0.24;
+          legFR.hip.rotation.z = -s * 0.38;
+          legFR.knee.rotation.z = Math.max(0, s) * 0.34;
+          legBL.hip.rotation.z = -s * 0.38;
+          legBL.knee.rotation.z = Math.max(0, s) * 0.24;
         } else if (targetPose === 'stand') {
           bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0, lerpAmt);
-          bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, 0.98 + Math.sin(t * 1.8) * 0.015, lerpAmt);
-          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, 0.05 + Math.sin(t * 1.3) * 0.02, lerpAmt);
+          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, 0.06 + Math.sin(t * 1.4) * 0.02, lerpAmt);
           headPivot.rotation.z = THREE.MathUtils.lerp(headPivot.rotation.z, 0, lerpAmt);
-          tailPivot.rotation.y = Math.sin(t * 1.6) * 0.16;
-          tailMid.rotation.y = Math.sin(t * 1.6 - 0.6) * 0.18;
-          tailTipPivot.rotation.y = Math.sin(t * 1.6 - 1.2) * 0.15;
-          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, 0.12, lerpAmt);
+          tailPivot.rotation.y = Math.sin(t * 1.7) * 0.16;
+          tailMid.rotation.y = Math.sin(t * 1.7 - 0.6) * 0.18;
+          tailTipPivot.rotation.y = Math.sin(t * 1.7 - 1.2) * 0.14;
+          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, 0.16, lerpAmt);
           [legFL, legFR, legBL, legBR].forEach((l) => {
             l.hip.rotation.z = THREE.MathUtils.lerp(l.hip.rotation.z, 0, lerpAmt);
             l.knee.rotation.z = THREE.MathUtils.lerp(l.knee.rotation.z, 0, lerpAmt);
           });
         } else if (targetPose === 'sit') {
-          bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0.56, lerpAmt);
-          bodyPivot.position.y = THREE.MathUtils.lerp(bodyPivot.position.y, 0.72, lerpAmt);
-          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, -0.34, lerpAmt);
-          headPivot.rotation.z = THREE.MathUtils.lerp(headPivot.rotation.z, -0.22, lerpAmt);
-          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, -0.58, lerpAmt);
-          tailPivot.rotation.y = THREE.MathUtils.lerp(tailPivot.rotation.y, 0.55 + Math.sin(t * 1.4) * 0.06, lerpAmt);
-          tailMid.rotation.y = THREE.MathUtils.lerp(tailMid.rotation.y, 0.65, lerpAmt);
-          tailTipPivot.rotation.y = THREE.MathUtils.lerp(tailTipPivot.rotation.y, 0.5, lerpAmt);
+          // Torso inclinado ~36° hacia atrás
+          bodyPivot.rotation.z = THREE.MathUtils.lerp(bodyPivot.rotation.z, 0.62, lerpAmt);
+          // Cuello y cabeza compensan para mirar al frente con porte elegante
+          neckPivot.rotation.z = THREE.MathUtils.lerp(neckPivot.rotation.z, -0.36, lerpAmt);
+          headPivot.rotation.z = THREE.MathUtils.lerp(headPivot.rotation.z, -0.24, lerpAmt);
 
-          legFL.hip.rotation.z = THREE.MathUtils.lerp(legFL.hip.rotation.z, -0.54, lerpAmt);
+          // Patas DELANTERAS: rectas verticales hacia el piso (compensan -0.62 exacto)
+          legFL.hip.rotation.z = THREE.MathUtils.lerp(legFL.hip.rotation.z, -0.62, lerpAmt);
           legFL.knee.rotation.z = THREE.MathUtils.lerp(legFL.knee.rotation.z, 0.0, lerpAmt);
-          legFR.hip.rotation.z = THREE.MathUtils.lerp(legFR.hip.rotation.z, -0.54, lerpAmt);
+          legFR.hip.rotation.z = THREE.MathUtils.lerp(legFR.hip.rotation.z, -0.62, lerpAmt);
           legFR.knee.rotation.z = THREE.MathUtils.lerp(legFR.knee.rotation.z, 0.0, lerpAmt);
 
-          legBL.hip.rotation.z = THREE.MathUtils.lerp(legBL.hip.rotation.z, -1.25, lerpAmt);
-          legBL.knee.rotation.z = THREE.MathUtils.lerp(legBL.knee.rotation.z, 0.65, lerpAmt);
-          legBR.hip.rotation.z = THREE.MathUtils.lerp(legBR.hip.rotation.z, -1.25, lerpAmt);
-          legBR.knee.rotation.z = THREE.MathUtils.lerp(legBR.knee.rotation.z, 0.65, lerpAmt);
+          // Patas TRASERAS: muslos DOBLADOS hacia adelante y rodillas flexionadas sobre el piso
+          legBL.hip.rotation.z = THREE.MathUtils.lerp(legBL.hip.rotation.z, 0.85, lerpAmt);
+          legBL.knee.rotation.z = THREE.MathUtils.lerp(legBL.knee.rotation.z, -1.48, lerpAmt);
+          legBR.hip.rotation.z = THREE.MathUtils.lerp(legBR.hip.rotation.z, 0.85, lerpAmt);
+          legBR.knee.rotation.z = THREE.MathUtils.lerp(legBR.knee.rotation.z, -1.48, lerpAmt);
+
+          // Cola enroscada elegantemente al costado sobre el suelo
+          tailPivot.rotation.z = THREE.MathUtils.lerp(tailPivot.rotation.z, -0.58, lerpAmt);
+          tailPivot.rotation.y = THREE.MathUtils.lerp(tailPivot.rotation.y, 0.62 + Math.sin(t * 1.4) * 0.05, lerpAmt);
+          tailMid.rotation.y = THREE.MathUtils.lerp(tailMid.rotation.y, 0.68, lerpAmt);
+          tailTipPivot.rotation.y = THREE.MathUtils.lerp(tailTipPivot.rotation.y, 0.45, lerpAmt);
         }
+        clampToFloor();
+      }
+
+      // Permitir forzar pose desde URL (?pose=sit) para capturas y links directos
+      const urlPose = new URLSearchParams(window.location.search).get('pose');
+      if (urlPose === 'sit' || urlPose === 'stand' || urlPose === 'walk') {
+        pose = urlPose;
+        document.querySelectorAll('[data-pose]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.pose === pose);
+        });
       }
 
       function startIntro() {
@@ -587,9 +613,9 @@
         flashTriggered = false;
         fox.visible = true;
         fox.rotation.y = 0;
-        fox.position.set(-4.2, 0, 0);
-        camera.position.set(0.4, 2.0, 6.2);
-        controls.target.set(0, 0.95, 0);
+        fox.position.set(-4.0, 0, 0);
+        camera.position.set(0.3, 1.8, 5.4);
+        controls.target.set(0, 0.82, 0);
       }
 
       document.getElementById('introBtn').addEventListener('click', startIntro);
@@ -638,7 +664,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'foxo-games-zorrito.glb';
+            a.download = 'foxo-games-zorrito-v2.glb';
             a.click();
             URL.revokeObjectURL(url);
           },
@@ -646,7 +672,9 @@
         );
       });
 
-      // ---------- Loop principal ----------
+      // Aplicar pose inicial al instante (sin saltos al cargar)
+      applyPose(pose, 0, 1);
+
       function animate() {
         requestAnimationFrame(animate);
         const dt = Math.min(clock.getDelta(), 0.05);
@@ -655,17 +683,14 @@
         if (introPlaying) {
           introElapsed += dt;
           if (introElapsed < 3.6) {
-            // 1. Camina con gracia hacia el centro
             const p = introElapsed / 3.6;
             const eased = 1 - Math.pow(1 - p, 2.2);
-            fox.position.x = -4.2 + eased * 4.2;
+            fox.position.x = -4.0 + eased * 4.0;
             applyPose('walk', t, 0.2);
-          } else if (introElapsed < 5.3) {
-            // 2. Se frena y se sienta en el centro
+          } else if (introElapsed < 5.4) {
             fox.position.x = THREE.MathUtils.lerp(fox.position.x, 0, 0.1);
             applyPose('sit', t, 0.08);
           } else {
-            // 3. Destello + partículas + logo Tangram
             if (!flashTriggered) {
               flashTriggered = true;
               triggerSparkBurst();
@@ -676,14 +701,13 @@
                 logoOverlay.classList.add('show');
               }, 160);
             }
-            if (introElapsed > 6.5) introPlaying = false;
+            if (introElapsed > 6.6) introPlaying = false;
           }
         } else {
           if (autoSpin) fox.rotation.y += 0.008;
-          applyPose(pose, t, 0.1);
+          applyPose(pose, t, 0.12);
         }
 
-        // Actualizar partículas del destello
         if (burstActive) {
           burstTime += dt;
           const arr = sparkGeo.attributes.position.array;
