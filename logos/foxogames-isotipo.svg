@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none" role="img" aria-label="Foxo Games Isotipo">
+  <ellipse cx="122" cy="204" rx="50" ry="6" fill="#000000" opacity="0.22"/>
+
+  <!-- Cola enroscada low-poly -->
+  <polygon points="104,196 66,182 82,158 112,176" fill="#C46A09"/>
+  <polygon points="66,182 72,162 82,158" fill="#E68A12"/>
+  <polygon points="66,182 72,162 60,174" fill="#F59E0B"/>
+  <polygon points="104,196 112,176 124,192 106,200" fill="#B8B3AC"/>
+  <polygon points="104,196 92,190 112,176" fill="#E8E4DE"/>
+
+  <!-- Cuerpo sentado en 3/4 (espalda y costado continuos) -->
+  <polygon points="116,88 134,104 88,168 82,158" fill="#D97706"/>
+  <polygon points="116,88 140,104 134,104 88,168 112,176" fill="#F59E0B"/>
+  <polygon points="134,104 150,128 112,176" fill="#B45309"/>
+  <polygon points="150,128 156,160 128,188 112,176" fill="#8C3F08"/>
+
+  <!-- Pecho crema continuo y amplio -->
+  <polygon points="116,88 146,84 148,108 130,118" fill="#E6E1DA"/>
+  <polygon points="130,118 148,108 150,128 142,158" fill="#F5F2EC"/>
+  <polygon points="130,118 142,158 112,176" fill="#CCC7BF"/>
+
+  <!-- Patas delanteras esbeltas (cónicas oscuras) -->
+  <polygon points="138,150 146,152 145,196 139,196" fill="#1F1C1A"/>
+  <polygon points="139,196 145,196 150,203 138,203" fill="#141210"/>
+  <polygon points="146,144 153,150 154,196 148,196" fill="#322C28"/>
+  <polygon points="148,196 154,196 160,202 150,203" fill="#1C1917"/>
+  <!-- Pata trasera oscura asomando -->
+  <polygon points="122,190 134,186 137,201 124,202" fill="#2A2623"/>
+
+  <!-- Cuello sólido y natural conectando cabeza y pecho -->
+  <polygon points="116,74 134,82 146,84 116,88" fill="#E87D10"/>
+  <polygon points="134,82 150,76 146,84" fill="#9E4A0B"/>
+
+  <!-- Orejas triangulares -->
+  <polygon points="114,56 112,24 130,48" fill="#D97706"/>
+  <polygon points="114,56 112,24 120,52" fill="#1C1917"/>
+  <polygon points="116,52 115,32 126,48" fill="#C7C1B8"/>
+  <polygon points="136,49 150,24 152,58" fill="#B45309"/>
+  <polygon points="142,49 150,24 152,58" fill="#221E1B"/>
+  <polygon points="138,50 147,33 148,54" fill="#A9A39B"/>
+
+  <!-- Cabeza low-poly mirando a cámara -->
+  <polygon points="114,56 130,48 152,58 132,66" fill="#F59E0B"/>
+  <polygon points="114,56 132,66 116,78" fill="#D97706"/>
+  <polygon points="152,58 150,76 132,66" fill="#A34D0A"/>
+  <polygon points="116,78 132,66 134,84" fill="#E87D10"/>
+  <polygon points="150,76 132,66 134,84" fill="#B45309"/>
+  <polygon points="132,66 126,84 140,84" fill="#F59E0B"/>
+  <polygon points="116,78 126,84 133,96 120,88" fill="#F5F2EC"/>
+  <polygon points="150,76 140,84 133,96 146,88" fill="#D4CFC7"/>
+  <polygon points="126,84 140,84 133,96" fill="#E5E0D8"/>
+  <polygon points="128,82 138,82 133,90" fill="#141210"/>
+  <polygon points="121,67 129,70 123,72" fill="#141210"/>
+  <polygon points="145,67 137,70 143,72" fill="#141210"/>
+</svg>
