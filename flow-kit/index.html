@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foxo Games — Kit de Ingredientes para Google Flow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0E1014;
+      color: #F4F4F5;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      padding: 26px 16px 60px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .head {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #262A33;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F59E0B;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(24px, 5vw, 32px); letter-spacing: -0.03em; margin-bottom: 6px; }
+    .sub { font-size: 13.5px; color: #A1A1AA; }
+
+    .prompt-box {
+      background: #14161A;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .prompt-box pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #E4E4E7;
+      white-space: pre-wrap;
+      background: #0E1014;
+      border: 1px solid #262A33;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #F59E0B;
+      color: #0E1014;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.alt {
+      background: #0E1014;
+      color: #F4F4F5;
+      border: 1px solid #262A33;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: #14161A;
+      border: 1px solid #262A33;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #050608;
+      display: block;
+    }
+    .meta {
+      padding: 12px 14px;
+      border-top: 1px solid #262A33;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A1A1AA;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Google Flow · Secuencia 5s</div>
+      <h1>Kit de Ingredientes · Foxo <span style="color:#F59E0B">Games</span></h1>
+      <p class="sub">Todos los frames limpios (sin texto) del video original + el logo final del Emblema Zorro Puro.</p>
+    </div>
+
+    <div class="prompt-box">
+      <div class="kicker">Prompt listo para Google Flow (5 segundos)</div>
+      <pre id="flowPrompt">5-second sleek minimalist 3D logo reveal on a pure solid black background with a subtle dark charcoal-grey floor plane and soft left studio lighting.
+0.0s–2.0s: The low-poly faceted orange-and-amber fox with dark legs and a white-tipped tail smoothly walks from left to right across the dark floor toward the center.
+2.0s–3.0s: Reaching the center, the fox calmly slows down, stops, sits upright with its tail neatly wrapped along its side, and turns its head directly toward the camera.
+3.0s–3.9s: Smooth dynamic camera push-in (zoom) to a crisp close-up of the fox's geometric face looking directly at the viewer.
+3.9s–4.2s: A clean, bright white flash burst transitions seamlessly.
+4.2s–5.0s: The flash fades to reveal the exact final minimalist "Foxo Games" logo emblem (flat geometric fox head inside a dark rounded square, above the clean white "Foxo" and amber "Games" wordmark) centered and razor-sharp on pure black. No extra text, no clutter, smooth cinematic motion.</pre>
+      <button class="btn" id="copyBtn" type="button">Copiar prompt</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="01_caminando.png" alt="01 Caminando" />
+        <div class="meta"><span>01_caminando.png</span><a class="btn alt" href="01_caminando.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card">
+        <img src="02_parado_frenando.png" alt="02 Parado" />
+        <div class="meta"><span>02_parado_frenando.png</span><a class="btn alt" href="02_parado_frenando.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card">
+        <img src="03_sentado_perfil.png" alt="03 Sentado perfil (sin texto)" />
+        <div class="meta"><span>03_sentado_perfil.png</span><a class="btn alt" href="03_sentado_perfil.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card">
+        <img src="04_sentado_camara.png" alt="04 Sentado cámara (sin texto)" />
+        <div class="meta"><span>04_sentado_camara.png</span><a class="btn alt" href="04_sentado_camara.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card">
+        <img src="04b_primer_plano_cara.png" alt="04b Primer plano cara" />
+        <div class="meta"><span>04b_primer_plano_cara.png</span><a class="btn alt" href="04b_primer_plano_cara.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card">
+        <img src="05_emblema_zorro_puro.png" alt="05 Emblema Zorro Puro" />
+        <div class="meta"><span>05_emblema_zorro_puro.png</span><a class="btn alt" href="05_emblema_zorro_puro.png" download>↓ PNG</a></div>
+      </div>
+      <div class="card" style="grid-column: 1 / -1;">
+        <img src="06_logo_final_foxogames.png" alt="06 Logo Final Foxo Games" />
+        <div class="meta"><span>06_logo_final_foxogames.png (Frame final)</span><a class="btn" href="06_logo_final_foxogames.png" download>↓ PNG</a></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(document.getElementById('flowPrompt').textContent);
+      e.target.textContent = '✓ Copiado';
+      setTimeout(() => e.target.textContent = 'Copiar prompt', 1800);
+    });
+  </script>
+</body>
+</html>
