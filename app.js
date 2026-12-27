@@ -1,12 +1,12 @@
 ﻿(function () {
-  const config = window.GAMECRAFT_CONFIG || {};
-  const games = window.GAMECRAFT_GAMES || [];
+  const config = window.FOXOGAMES_CONFIG || {};
+  const games = window.FOXOGAMES_GAMES || [];
 
   const UI_I18N = {
     es: {
-      pageTitle: "GameCraft — Juegos minimalistas. Sin publicidad. Hechos con IA.",
+      pageTitle: "FoxoGames — Juegos minimalistas. Sin publicidad. Hechos con IA.",
       metaDesc:
-        "Estudio independiente de videojuegos minimalistas, sin publicidad y creados con inteligencia artificial. Explorá el catálogo *Craft, incluido SudokuCraft.",
+        "Estudio independiente de videojuegos minimalistas, sin publicidad y creados con inteligencia artificial. Jugá Running Fox, Sudoku y más en FoxoGames.",
       "nav.principles": "Principios",
       "nav.catalog": "Catálogo",
       "nav.about": "Sobre nosotros",
@@ -26,7 +26,7 @@
       "hero.ctaCatalog": "Explorar catálogo",
       "hero.ctaSupport": "Apoyar el estudio",
       "pillars.kicker": "01 / Manifiesto",
-      "pillars.title": "Por qué existe GameCraft",
+      "pillars.title": "Por qué existe FoxoGames",
       "pillars.subtitle":
         "Los juegos casuales se llenaron de banners, esperas artificiales y permisos innecesarios. Volvemos a lo esencial.",
       "pillars.p1.index": "01 · SIN ANUNCIOS",
@@ -42,16 +42,16 @@
       "pillars.p3.desc":
         "Combinamos criterio humano de diseño con herramientas de IA para iterar más rápido y mantener cada juego liviano y gratuito.",
       "catalog.kicker": "02 / Catálogo",
-      "catalog.title": "La familia *Craft",
+      "catalog.title": "Juegos de FoxoGames",
       "catalog.filterAll": "Todos",
       "catalog.filterAvailable": "Disponible",
       "catalog.filterProgress": "En desarrollo",
       "catalog.filterSoon": "Próximamente",
       "catalog.viewDetails": "Ver ficha",
       "spotlight.kicker": "03 / Lanzamiento Destacado",
-      "spotlight.title": "Conocé SudokuCraft",
+      "spotlight.title": "Conocé Sudoku — FoxoGames",
       "spotlight.subtitle":
-        "Nuestro primer título bajo el sistema modular *Craft: clásico, silencioso y pensado para jugar en modo oscuro sin distracciones.",
+        "Nuestro primer título publicado: clásico, silencioso y pensado para jugar en modo oscuro sin distracciones.",
       "spotlight.badgeStatus": "Disponible",
       "spotlight.badgeAI": "HECHO CON IA",
       "spotlight.badgeAds": "0 ANUNCIOS",
@@ -66,15 +66,15 @@
       "about.kicker": "04 / Sobre Nosotros",
       "about.title": "Un taller indie con filosofía abierta",
       "about.subtitle":
-        "Inspirados en la propuesta de ArtCraft, construimos software recreativo honesto, modular y libre de ruido comercial.",
+        "Inspirados en la propuesta de ArtCraft, construimos software recreativo honesto, minimalista y libre de ruido comercial.",
       "about.p1":
-        "<strong>GameCraft</strong> nació con una idea simple: ¿qué pasaría si un estudio de videojuegos usara inteligencia artificial no para saturar tiendas de clones con publicidad, sino para hacer <strong>mejores juegos minimalistas, gratis y sin anuncios</strong>?",
+        "<strong>FoxoGames</strong> nació con una idea simple: ¿qué pasaría si un estudio de videojuegos usara inteligencia artificial no para saturar tiendas de clones con publicidad, sino para hacer <strong>mejores juegos minimalistas, gratis y sin anuncios</strong>?",
       "about.p2":
-        "Al igual que ArtCraft replantea las herramientas creativas sin suscripciones asfixiantes, nosotros aplicamos el mismo criterio a cada juego de la familia <strong>*Craft</strong>: identidad visual coherente, foco total en la mecánica y respeto absoluto por el jugador.",
+        "Nuestro zorrito acompaña cada experiencia como hilo conductor: calma, enfoque y respeto absoluto por el jugador, sin suscripciones ni interrupciones.",
       "about.p3":
         "La IA nos acelera en prototipado, código y pruebas; las decisiones de estética, ritmo, accesibilidad y propósito siempre pasan por criterio humano.",
       "about.statAds": "ANUNCIOS",
-      "about.statGames": "TÍTULOS *CRAFT",
+      "about.statGames": "JUEGOS",
       "about.statTrackers": "SIN TRACKERS",
       "donate.eyebrow": "Donaciones voluntarias",
       "donate.copy": "Copiar",
@@ -87,38 +87,36 @@
       "faq.title": "Dudas rápidas",
       "faq.q1": "¿De verdad los juegos no tienen publicidad?",
       "faq.a1":
-        "Sí. Ningún juego de GameCraft incluye banners, anuncios intersticiales ni videos recompensados. El proyecto se sostiene mediante donaciones voluntarias de quienes lo disfrutan.",
+        "Sí. Ningún juego de FoxoGames incluye banners, anuncios intersticiales ni videos recompensados. El proyecto se sostiene mediante donaciones voluntarias de quienes lo disfrutan.",
       "faq.q2": "¿Cómo usan inteligencia artificial en el desarrollo?",
       "faq.a2":
         "Usamos IA como asistente de programación, prototipado de niveles, validación de reglas y exploración de ideas. Cada título se diseña, pule y prueba buscando una experiencia limpia y coherente.",
       "faq.q3": "¿Funcionan sin conexión a internet?",
       "faq.a3":
-        "La mayoría de los juegos de la familia *Craft (empezando por SudokuCraft) están pensados para funcionar 100% offline y guardar tu progreso localmente en tu dispositivo.",
+        "La mayoría de los juegos de FoxoGames (empezando por Sudoku) están pensados para funcionar 100% offline y guardar tu progreso localmente en tu dispositivo.",
       "faq.q4": "¿Puedo sugerir un nuevo juego o aportar al estudio?",
       "faq.a4Prefix":
         "Claro. Podés apoyar con una donación en cualquiera de los botones de arriba o escribirnos a ",
-      "faq.a4Suffix": " con tu idea para el próximo *Craft.",
-      "footer.brandGuide": "Guía de marca",
+      "faq.a4Suffix": " con tu idea para el próximo lanzamiento.",
       "footer.meta": "Sin trackers · Inspirado en ArtCraft",
       "modal.controlsPrefix": "CONTROLES",
       "modal.supportFallback": "Apoyar desarrollo",
-      "snake.title": "VIBORITA <span>·</span> MINI",
-      "snake.idleTitle": "La Viborita",
-      "snake.idleSub": "Flechas / WASD o botones",
-      "snake.play": "Jugar",
-      "snake.hint": "↑ ↓ ← → · WASD · ESPACIO para pausa",
-      "snake.pause": "Pausa",
-      "snake.pauseSub": "Espacio o botón para seguir",
-      "snake.continue": "Continuar",
-      "snake.over": "Fin",
-      "snake.overSub": "Tocá para volver a jugar",
-      "snake.retry": "Reintentar",
-      "snake.pts": "pts"
+      "runner.title": "RUNNING FOX <span>·</span> MINI",
+      "runner.idleTitle": "Running Fox",
+      "runner.idleSub": "Saltá troncos · Agachate bajo ramas",
+      "runner.play": "Jugar",
+      "runner.retry": "Reintentar",
+      "runner.over": "Fin",
+      "runner.overSub": "Tocá para volver a correr",
+      "runner.jumpBtn": "▲ Saltar",
+      "runner.duckBtn": "▼ Agacharse",
+      "runner.hint": "↑ / W / ESPACIO: saltar · ↓ / S: agacharse",
+      "runner.pts": "pts"
     },
     en: {
-      pageTitle: "GameCraft — Minimalist games. Zero ads. Crafted with AI.",
+      pageTitle: "FoxoGames — Minimalist games. Zero ads. Crafted with AI.",
       metaDesc:
-        "Independent studio creating minimalist, ad-free video games crafted with AI. Explore the *Craft catalog, including SudokuCraft.",
+        "Independent studio creating minimalist, ad-free video games crafted with AI. Play Running Fox, Sudoku, and more at FoxoGames.",
       "nav.principles": "Principles",
       "nav.catalog": "Catalog",
       "nav.about": "About",
@@ -138,7 +136,7 @@
       "hero.ctaCatalog": "Explore catalog",
       "hero.ctaSupport": "Support the studio",
       "pillars.kicker": "01 / Manifesto",
-      "pillars.title": "Why GameCraft exists",
+      "pillars.title": "Why FoxoGames exists",
       "pillars.subtitle":
         "Casual games got buried in banners, artificial timers, and unnecessary permissions. We're going back to basics.",
       "pillars.p1.index": "01 · ZERO ADS",
@@ -154,16 +152,16 @@
       "pillars.p3.desc":
         "We pair human design judgment with AI tools to iterate faster and keep every game lightweight and free.",
       "catalog.kicker": "02 / Catalog",
-      "catalog.title": "The *Craft family",
+      "catalog.title": "FoxoGames catalog",
       "catalog.filterAll": "All",
       "catalog.filterAvailable": "Available",
       "catalog.filterProgress": "In progress",
       "catalog.filterSoon": "Coming soon",
       "catalog.viewDetails": "Details",
       "spotlight.kicker": "03 / Featured Release",
-      "spotlight.title": "Meet SudokuCraft",
+      "spotlight.title": "Meet Sudoku — FoxoGames",
       "spotlight.subtitle":
-        "Our first title in the modular *Craft system: classic, quiet, and designed dark-mode first with zero distractions.",
+        "Our first published title: classic, quiet, and designed dark-mode first with zero distractions.",
       "spotlight.badgeStatus": "Available",
       "spotlight.badgeAI": "MADE WITH AI",
       "spotlight.badgeAds": "ZERO ADS",
@@ -178,15 +176,15 @@
       "about.kicker": "04 / About Us",
       "about.title": "An indie workshop with an open mindset",
       "about.subtitle":
-        "Inspired by ArtCraft, we build honest, modular recreational software free of commercial clutter.",
+        "Inspired by ArtCraft, we build honest, minimalist recreational software free of commercial clutter.",
       "about.p1":
-        "<strong>GameCraft</strong> started with a simple question: what if a game studio used AI not to flood app stores with ad-filled clones, but to build <strong>better minimalist games, free and ad-free</strong>?",
+        "<strong>FoxoGames</strong> started with a simple question: what if a game studio used AI not to flood app stores with ad-filled clones, but to build <strong>better minimalist games, free and ad-free</strong>?",
       "about.p2":
-        "Just as ArtCraft rethinks creative tools without draining subscriptions, we apply the same discipline to every game in the <strong>*Craft</strong> family: cohesive visuals, pure mechanics, and respect for the player.",
+        "Our little fox ties every experience together: calm, focus, and respect for the player, with zero subscriptions or interruptions.",
       "about.p3":
         "AI speeds up prototyping, code, and testing—while aesthetics, pacing, accessibility, and purpose always come from human judgment.",
       "about.statAds": "ADS",
-      "about.statGames": "*CRAFT TITLES",
+      "about.statGames": "GAMES",
       "about.statTrackers": "NO TRACKERS",
       "donate.eyebrow": "Voluntary donations",
       "donate.copy": "Copy",
@@ -199,33 +197,31 @@
       "faq.title": "Quick answers",
       "faq.q1": "Are the games really ad-free?",
       "faq.a1":
-        "Yes. No GameCraft title includes banners, interstitials, or rewarded video ads. The project is sustained through voluntary donations from players.",
+        "Yes. No FoxoGames title includes banners, interstitials, or rewarded video ads. The project is sustained through voluntary donations from players.",
       "faq.q2": "How do you use AI during development?",
       "faq.a2":
         "We use AI as an assistant for coding, level prototyping, rule validation, and exploring ideas. Every title is designed, refined, and tested for a clean, cohesive experience.",
       "faq.q3": "Do they work offline?",
       "faq.a3":
-        "Most games in the *Craft family (starting with SudokuCraft) are built to work 100% offline and save your progress locally on your device.",
+        "Most FoxoGames titles (starting with Sudoku) are built to work 100% offline and save your progress locally on your device.",
       "faq.q4": "Can I suggest a new game or contribute?",
       "faq.a4Prefix":
         "Of course. You can support the studio using either donation button above, or email us at ",
-      "faq.a4Suffix": " with your idea for the next *Craft title.",
-      "footer.brandGuide": "Brand guide",
+      "faq.a4Suffix": " with your idea for the next release.",
       "footer.meta": "No trackers · Inspired by ArtCraft",
       "modal.controlsPrefix": "CONTROLS",
       "modal.supportFallback": "Support development",
-      "snake.title": "SNAKE <span>·</span> MINI",
-      "snake.idleTitle": "Snake",
-      "snake.idleSub": "Arrows / WASD or buttons",
-      "snake.play": "Play",
-      "snake.hint": "↑ ↓ ← → · WASD · SPACE to pause",
-      "snake.pause": "Paused",
-      "snake.pauseSub": "Space or button to resume",
-      "snake.continue": "Resume",
-      "snake.over": "Game Over",
-      "snake.overSub": "Tap to play again",
-      "snake.retry": "Retry",
-      "snake.pts": "pts"
+      "runner.title": "RUNNING FOX <span>·</span> MINI",
+      "runner.idleTitle": "Running Fox",
+      "runner.idleSub": "Jump logs · Duck under branches",
+      "runner.play": "Play",
+      "runner.retry": "Retry",
+      "runner.over": "Game Over",
+      "runner.overSub": "Tap to run again",
+      "runner.jumpBtn": "▲ Jump",
+      "runner.duckBtn": "▼ Duck",
+      "runner.hint": "↑ / W / SPACE: jump · ↓ / S: duck",
+      "runner.pts": "pts"
     }
   };
 
@@ -238,7 +234,7 @@
 
   let currentLang = "es";
   try {
-    const saved = localStorage.getItem("gamecraft-lang");
+    const saved = localStorage.getItem("foxogames-lang");
     if (saved === "es" || saved === "en") currentLang = saved;
   } catch {}
 
@@ -248,8 +244,6 @@
   const root = document.documentElement;
   const langToggle = document.getElementById("langToggle");
   const themeToggle = document.getElementById("themeToggle");
-  const navLogo = document.getElementById("navLogo");
-  const footerLogo = document.getElementById("footerLogo");
   const menuToggle = document.getElementById("menuToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
   const catalogGrid = document.getElementById("catalogGrid");
@@ -277,26 +271,19 @@
   }
 
   /* ---------- Tema Dark / Light ---------- */
-  let drawSnakeRef = null;
+  let drawRunnerRef = null;
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     themeToggle.textContent = theme.toUpperCase();
-    const logoSrc =
-      theme === "dark"
-        ? "logos/gamecraft-isotipo-dark.svg"
-        : "logos/gamecraft-isotipo-light.svg";
-    [navLogo, footerLogo].forEach((img) => {
-      if (img) img.src = logoSrc;
-    });
     try {
-      localStorage.setItem("gamecraft-theme", theme);
+      localStorage.setItem("foxogames-theme", theme);
     } catch {}
-    if (drawSnakeRef) drawSnakeRef();
+    if (drawRunnerRef) drawRunnerRef();
   }
 
   let savedTheme = "dark";
   try {
-    savedTheme = localStorage.getItem("gamecraft-theme") || "dark";
+    savedTheme = localStorage.getItem("foxogames-theme") || "dark";
   } catch {}
   applyTheme(savedTheme);
 
@@ -335,8 +322,8 @@
               <div class="game-identity">
                 <img src="${game.icon}" alt="Icon ${game.name}" loading="lazy" />
                 <div>
-                  <div class="game-name">${game.prefix}<span>${game.suffix}</span></div>
-                  <div class="game-genre">${pick(game.genre, currentLang)}</div>
+                  <div class="game-name">${game.name}</div>
+                  <div class="game-genre">${pick(game.genre, currentLang)} · FoxoGames</div>
                 </div>
               </div>
               <span class="badge status-${game.status}">${pick(game.statusLabel, currentLang)}</span>
@@ -382,7 +369,7 @@
 
     modalIcon.src = game.icon;
     modalIcon.alt = `Icon ${game.name}`;
-    modalTitle.innerHTML = `${game.prefix}<span>${game.suffix}</span>`;
+    modalTitle.innerHTML = `${game.name} <span>— FoxoGames</span>`;
     modalMeta.textContent = `${pick(game.genre, currentLang)} · ${pick(game.version, currentLang)} · ${game.session}`;
     const badges = pick(game.badges, currentLang) || [];
     modalBadges.innerHTML = [
@@ -430,7 +417,7 @@
 
   const openSudokuBtn = document.getElementById("openSudokuModal");
   if (openSudokuBtn) {
-    openSudokuBtn.addEventListener("click", () => openModal("sudokucraft"));
+    openSudokuBtn.addEventListener("click", () => openModal("sudoku"));
   }
 
   /* ---------- Donaciones ---------- */
@@ -442,8 +429,7 @@
     document.getElementById("aliasLabel").textContent = pick(d.aliasLabel, currentLang);
     document.getElementById("aliasValue").textContent = d.aliasValue;
 
-    const btnWrap = document.getElementById("donateButtons");
-    btnWrap.innerHTML = d.platforms
+    document.getElementById("donateButtons").innerHTML = d.platforms
       .map(
         (p) => `
           <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="donate-btn ${p.primary ? "primary" : ""}">
@@ -495,246 +481,449 @@
   /* ---------- FAQ acordeón ---------- */
   document.querySelectorAll(".faq-trigger").forEach((trigger) => {
     trigger.addEventListener("click", () => {
-      const item = trigger.parentElement;
-      item.classList.toggle("open");
+      trigger.parentElement.classList.toggle("open");
     });
   });
 
-  /* ---------- Minijuego La Viborita (Snake) ---------- */
-  let snakeOverlayState = "idle"; // idle | paused | over
-  let snakeScoreValue = 0;
+  /* ---------- Minijuego RUNNING FOX (Saltar y Agacharse) ---------- */
+  let runnerOverlayState = "idle"; // idle | over
+  let runnerScoreValue = 0;
 
-  function updateSnakeTexts() {
+  function updateRunnerTexts() {
     const dict = UI_I18N[currentLang];
-    const titleEl = document.getElementById("snakeTitle");
-    const hintEl = document.getElementById("snakeHint");
-    const oTitle = document.getElementById("snakeOverlayTitle");
-    const oSub = document.getElementById("snakeOverlaySub");
-    const sBtn = document.getElementById("snakeStartBtn");
-    if (titleEl) titleEl.innerHTML = dict["snake.title"];
-    if (hintEl) hintEl.textContent = dict["snake.hint"];
+    const titleEl = document.getElementById("runnerTitle");
+    const hintEl = document.getElementById("runnerHint");
+    const jumpBtn = document.getElementById("jumpBtn");
+    const duckBtn = document.getElementById("duckBtn");
+    const oTitle = document.getElementById("runnerOverlayTitle");
+    const oSub = document.getElementById("runnerOverlaySub");
+    const sBtn = document.getElementById("runnerStartBtn");
+
+    if (titleEl) titleEl.innerHTML = dict["runner.title"];
+    if (hintEl) hintEl.textContent = dict["runner.hint"];
+    if (jumpBtn) jumpBtn.textContent = dict["runner.jumpBtn"];
+    if (duckBtn) duckBtn.textContent = dict["runner.duckBtn"];
     if (!oTitle || !oSub || !sBtn) return;
 
-    if (snakeOverlayState === "idle") {
-      oTitle.textContent = dict["snake.idleTitle"];
-      oSub.textContent = dict["snake.idleSub"];
-      sBtn.textContent = dict["snake.play"];
-    } else if (snakeOverlayState === "paused") {
-      oTitle.textContent = dict["snake.pause"];
-      oSub.textContent = dict["snake.pauseSub"];
-      sBtn.textContent = dict["snake.continue"];
-    } else if (snakeOverlayState === "over") {
-      oTitle.textContent = `${dict["snake.over"]} · ${snakeScoreValue} ${dict["snake.pts"]}`;
-      oSub.textContent = dict["snake.overSub"];
-      sBtn.textContent = dict["snake.retry"];
+    if (runnerOverlayState === "idle") {
+      oTitle.textContent = dict["runner.idleTitle"];
+      oSub.textContent = dict["runner.idleSub"];
+      sBtn.textContent = dict["runner.play"];
+    } else {
+      oTitle.textContent = `${dict["runner.over"]} · ${runnerScoreValue} ${dict["runner.pts"]}`;
+      oSub.textContent = dict["runner.overSub"];
+      sBtn.textContent = dict["runner.retry"];
     }
   }
 
-  const canvas = document.getElementById("snakeCanvas");
+  const canvas = document.getElementById("runnerCanvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
-    const overlay = document.getElementById("snakeOverlay");
-    const startBtn = document.getElementById("snakeStartBtn");
-    const scoreEl = document.getElementById("snakeScore");
-    const bestEl = document.getElementById("snakeBest");
+    const overlay = document.getElementById("runnerOverlay");
+    const startBtn = document.getElementById("runnerStartBtn");
+    const jumpBtn = document.getElementById("jumpBtn");
+    const duckBtn = document.getElementById("duckBtn");
+    const scoreEl = document.getElementById("runnerScore");
+    const bestEl = document.getElementById("runnerBest");
 
-    const GRID = 16;
-    const CELL = canvas.width / GRID;
-    const SPEED_MS = 125;
+    const W = canvas.width;
+    const H = canvas.height;
+    const GROUND_Y = 186;
+    const GRAVITY = 1500;
+    const JUMP_VEL = -540;
 
-    let snake = [];
-    let dir = { x: 1, y: 0 };
-    let nextDir = { x: 1, y: 0 };
-    let food = { x: 11, y: 8 };
+    const fox = {
+      x: 78,
+      y: GROUND_Y,
+      vy: 0,
+      onGround: true,
+      ducking: false
+    };
+
+    let obstacles = [];
+    let speed = 230;
+    let spawnTimer = 1.1;
+    let scoreFloat = 0;
     let best = 0;
     let running = false;
-    let paused = false;
-    let timer = null;
+    let lastTime = 0;
+    let animTick = 0;
 
     try {
-      best = parseInt(localStorage.getItem("gamecraft-snake-best") || "0", 10) || 0;
+      best = parseInt(localStorage.getItem("foxogames-runner-best") || "0", 10) || 0;
     } catch {}
     bestEl.textContent = best;
 
-    function colors() {
+    function getColors() {
       const s = getComputedStyle(root);
       return {
         bg: s.getPropertyValue("--gc-bg").trim() || "#0E1014",
-        grid: s.getPropertyValue("--gc-border").trim() || "#262A33",
-        body: s.getPropertyValue("--gc-fg").trim() || "#F4F4F5",
-        accent: s.getPropertyValue("--gc-accent").trim() || "#F59E0B"
+        line: s.getPropertyValue("--gc-border-strong").trim() || "#363C49",
+        dim: s.getPropertyValue("--gc-border").trim() || "#262A33",
+        fg: s.getPropertyValue("--gc-fg").trim() || "#F4F4F5",
+        accent: s.getPropertyValue("--gc-accent").trim() || "#F59E0B",
+        dark: "#1C1917"
       };
     }
 
-    function placeFood() {
-      let candidate;
-      do {
-        candidate = {
-          x: Math.floor(Math.random() * GRID),
-          y: Math.floor(Math.random() * GRID)
-        };
-      } while (snake.some((seg) => seg.x === candidate.x && seg.y === candidate.y));
-      food = candidate;
+    function getFoxBox() {
+      if (fox.ducking && fox.onGround) {
+        return { x: fox.x - 16, y: fox.y - 22, w: 42, h: 22 };
+      }
+      return { x: fox.x - 12, y: fox.y - 38, w: 34, h: 38 };
     }
 
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-      ctx.fill();
+    function drawFox(c) {
+      const x = fox.x;
+      const y = fox.y;
+      const stride = Math.sin(animTick * 16);
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (fox.ducking && fox.onGround) {
+        // Cola rasante
+        ctx.fillStyle = c.accent;
+        ctx.beginPath();
+        ctx.moveTo(-14, -12);
+        ctx.lineTo(-42, -16);
+        ctx.lineTo(-34, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.moveTo(-42, -16);
+        ctx.lineTo(-50, -14);
+        ctx.lineTo(-39, -9);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cuerpo agachado
+        ctx.fillStyle = c.accent;
+        ctx.fillRect(-16, -20, 38, 15);
+        // Cabeza baja mirando adelante
+        ctx.beginPath();
+        ctx.moveTo(16, -22);
+        ctx.lineTo(36, -12);
+        ctx.lineTo(18, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.moveTo(22, -11);
+        ctx.lineTo(36, -12);
+        ctx.lineTo(20, -4);
+        ctx.closePath();
+        ctx.fill();
+        // Oreja pegada hacia atrás
+        ctx.fillStyle = "#D97706";
+        ctx.beginPath();
+        ctx.moveTo(14, -20);
+        ctx.lineTo(4, -26);
+        ctx.lineTo(16, -14);
+        ctx.closePath();
+        ctx.fill();
+        // Nariz
+        ctx.fillStyle = c.dark;
+        ctx.fillRect(34, -14, 4, 4);
+        // Patas rápidas
+        ctx.fillRect(-10 + stride * 3, -6, 6, 6);
+        ctx.fillRect(10 - stride * 3, -6, 6, 6);
+      } else {
+        // Cola ondeante
+        const tailWave = fox.onGround ? Math.sin(animTick * 10) * 4 : -6;
+        ctx.fillStyle = c.accent;
+        ctx.beginPath();
+        ctx.moveTo(-12, -20);
+        ctx.lineTo(-38, -28 + tailWave);
+        ctx.lineTo(-32, -14 + tailWave * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.moveTo(-38, -28 + tailWave);
+        ctx.lineTo(-47, -26 + tailWave);
+        ctx.lineTo(-36, -20 + tailWave * 0.7);
+        ctx.closePath();
+        ctx.fill();
+
+        // Patas animadas
+        ctx.fillStyle = c.dark;
+        const l1 = fox.onGround ? stride * 5 : 4;
+        const l2 = fox.onGround ? -stride * 5 : -4;
+        ctx.fillRect(-8 + l1, -15, 5, 15);
+        ctx.fillRect(6 + l2, -15, 5, 15);
+
+        // Torso
+        ctx.fillStyle = c.accent;
+        ctx.beginPath();
+        ctx.moveTo(-14, -14);
+        ctx.lineTo(14, -14);
+        ctx.lineTo(18, -28);
+        ctx.lineTo(-10, -28);
+        ctx.closePath();
+        ctx.fill();
+
+        // Pecho blanco
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.moveTo(8, -14);
+        ctx.lineTo(18, -28);
+        ctx.lineTo(20, -18);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cabeza minimalista + oreja
+        ctx.fillStyle = c.accent;
+        ctx.beginPath();
+        ctx.moveTo(6, -26);
+        ctx.lineTo(14, -40);
+        ctx.lineTo(30, -28);
+        ctx.lineTo(14, -22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = c.fg;
+        ctx.beginPath();
+        ctx.moveTo(14, -28);
+        ctx.lineTo(30, -28);
+        ctx.lineTo(16, -21);
+        ctx.closePath();
+        ctx.fill();
+        // Oreja
+        ctx.fillStyle = "#D97706";
+        ctx.beginPath();
+        ctx.moveTo(8, -32);
+        ctx.lineTo(10, -47);
+        ctx.lineTo(18, -34);
+        ctx.closePath();
+        ctx.fill();
+        // Nariz y ojo
+        ctx.fillStyle = c.dark;
+        ctx.fillRect(28, -30, 4, 4);
+        ctx.fillRect(16, -33, 2.5, 2.5);
+      }
+
+      ctx.restore();
+    }
+
+    function drawObstacle(o, c) {
+      if (o.type === "low") {
+        // Tronco / roca baja para SALTAR
+        ctx.fillStyle = c.fg;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = c.accent;
+        ctx.fillRect(o.x, o.y, o.w, 5);
+      } else {
+        // Rama / obstáculo alto para AGACHARSE
+        ctx.fillStyle = c.fg;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = c.accent;
+        ctx.fillRect(o.x, o.y + o.h - 5, o.w, 5);
+        // Soporte sutil hasta arriba
+        ctx.fillStyle = c.dim;
+        ctx.fillRect(o.x + o.w / 2 - 2, 0, 4, o.y);
+      }
     }
 
     function draw() {
-      const c = colors();
+      const c = getColors();
       ctx.fillStyle = c.bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = c.grid;
-      for (let gx = 0; gx < GRID; gx++) {
-        for (let gy = 0; gy < GRID; gy++) {
-          ctx.fillRect(gx * CELL + CELL / 2 - 0.8, gy * CELL + CELL / 2 - 0.8, 1.6, 1.6);
-        }
+      // Suelo minimalista con marcas de movimiento
+      ctx.strokeStyle = c.line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.lineTo(W, GROUND_Y);
+      ctx.stroke();
+
+      ctx.fillStyle = c.dim;
+      const offset = (animTick * speed * 0.5) % 36;
+      for (let gx = -offset; gx < W; gx += 36) {
+        ctx.fillRect(gx, GROUND_Y + 10, 14, 2);
       }
 
-      ctx.fillStyle = c.accent;
-      roundRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6, 4);
-
-      snake.forEach((seg, idx) => {
-        ctx.fillStyle = idx === 0 ? c.accent : c.body;
-        ctx.globalAlpha = idx === 0 ? 1 : Math.max(0.45, 1 - idx * 0.03);
-        roundRect(seg.x * CELL + 2, seg.y * CELL + 2, CELL - 4, CELL - 4, 4);
-      });
-      ctx.globalAlpha = 1;
+      obstacles.forEach((o) => drawObstacle(o, c));
+      drawFox(c);
     }
 
-    drawSnakeRef = draw;
+    drawRunnerRef = draw;
 
-    function resetState() {
-      snake = [
-        { x: 6, y: 8 },
-        { x: 5, y: 8 },
-        { x: 4, y: 8 }
-      ];
-      dir = { x: 1, y: 0 };
-      nextDir = { x: 1, y: 0 };
-      snakeScoreValue = 0;
+    function spawnObstacle() {
+      const isHigh = Math.random() < 0.42 && runnerScoreValue >= 2;
+      if (isHigh) {
+        // Obstáculo aéreo: el zorrito parado (38px) choca, agachado (22px) pasa libre!
+        obstacles.push({
+          type: "high",
+          x: W + 20,
+          y: GROUND_Y - 56,
+          w: 36,
+          h: 26,
+          passed: false
+        });
+      } else {
+        const h = 24 + Math.floor(Math.random() * 14);
+        obstacles.push({
+          type: "low",
+          x: W + 20,
+          y: GROUND_Y - h,
+          w: 22,
+          h,
+          passed: false
+        });
+      }
+    }
+
+    function hit(a, b) {
+      return (
+        a.x < b.x + b.w - 4 &&
+        a.x + a.w > b.x + 4 &&
+        a.y < b.y + b.h - 3 &&
+        a.y + a.h > b.y + 3
+      );
+    }
+
+    function resetGame() {
+      fox.y = GROUND_Y;
+      fox.vy = 0;
+      fox.onGround = true;
+      fox.ducking = false;
+      obstacles = [];
+      speed = 230;
+      spawnTimer = 1.0;
+      scoreFloat = 0;
+      runnerScoreValue = 0;
       scoreEl.textContent = "0";
-      placeFood();
       draw();
     }
 
     function gameOver() {
       running = false;
-      paused = false;
-      clearInterval(timer);
-      timer = null;
-      snakeOverlayState = "over";
-      updateSnakeTexts();
+      runnerOverlayState = "over";
+      updateRunnerTexts();
       overlay.classList.remove("hidden");
     }
 
-    function tick() {
-      if (!running || paused) return;
-      dir = nextDir;
-      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      const hitWall = head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID;
-      const hitSelf = snake.some((seg) => seg.x === head.x && seg.y === head.y);
-      if (hitWall || hitSelf) {
-        gameOver();
+    function startGame() {
+      resetGame();
+      running = true;
+      overlay.classList.add("hidden");
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
+    }
+
+    function doJump() {
+      if (!running) {
+        startGame();
         return;
       }
+      if (fox.onGround) {
+        fox.vy = JUMP_VEL;
+        fox.onGround = false;
+        fox.ducking = false;
+      }
+    }
 
-      snake.unshift(head);
+    function setDuck(active) {
+      fox.ducking = active;
+      duckBtn.classList.toggle("pressed", active);
+      if (active && !fox.onGround) {
+        fox.vy = Math.max(fox.vy, 360); // caída rápida al agacharse en el aire
+      }
+    }
 
-      if (head.x === food.x && head.y === food.y) {
-        snakeScoreValue += 1;
-        scoreEl.textContent = String(snakeScoreValue);
-        if (snakeScoreValue > best) {
-          best = snakeScoreValue;
-          bestEl.textContent = String(best);
-          try {
-            localStorage.setItem("gamecraft-snake-best", String(best));
-          } catch {}
+    function loop(now) {
+      if (!running) return;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      animTick += dt;
+
+      // Física del salto
+      if (!fox.onGround) {
+        fox.vy += GRAVITY * dt;
+        fox.y += fox.vy * dt;
+        if (fox.y >= GROUND_Y) {
+          fox.y = GROUND_Y;
+          fox.vy = 0;
+          fox.onGround = true;
         }
-        placeFood();
-      } else {
-        snake.pop();
+      }
+
+      // Obstáculos y velocidad progresiva
+      speed = Math.min(400, 230 + runnerScoreValue * 4.5);
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnObstacle();
+        spawnTimer = Math.max(0.82, 1.55 - runnerScoreValue * 0.02) + Math.random() * 0.4;
+      }
+
+      const fBox = getFoxBox();
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.x -= speed * dt;
+        if (!o.passed && o.x + o.w < fox.x - 10) {
+          o.passed = true;
+          runnerScoreValue += 1;
+          scoreEl.textContent = String(runnerScoreValue);
+          if (runnerScoreValue > best) {
+            best = runnerScoreValue;
+            bestEl.textContent = String(best);
+            try {
+              localStorage.setItem("foxogames-runner-best", String(best));
+            } catch {}
+          }
+        }
+        if (hit(fBox, o)) {
+          draw();
+          gameOver();
+          return;
+        }
+        if (o.x + o.w < -20) obstacles.splice(i, 1);
       }
 
       draw();
+      requestAnimationFrame(loop);
     }
 
-    function startGame() {
-      clearInterval(timer);
-      resetState();
-      running = true;
-      paused = false;
-      overlay.classList.add("hidden");
-      timer = setInterval(tick, SPEED_MS);
-    }
+    startBtn.addEventListener("click", startGame);
 
-    function togglePause() {
-      if (!running) return;
-      paused = !paused;
-      if (paused) {
-        snakeOverlayState = "paused";
-        updateSnakeTexts();
-        overlay.classList.remove("hidden");
-      } else {
-        overlay.classList.add("hidden");
-      }
-    }
-
-    function setDirection(name) {
-      const map = {
-        up: { x: 0, y: -1 },
-        down: { x: 0, y: 1 },
-        left: { x: -1, y: 0 },
-        right: { x: 1, y: 0 }
-      };
-      const target = map[name];
-      if (!target) return;
-      if (target.x === -dir.x && target.y === -dir.y) return;
-      nextDir = target;
-      if (!running && !paused) startGame();
-    }
-
-    startBtn.addEventListener("click", () => {
-      if (running && paused) togglePause();
-      else startGame();
+    jumpBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      jumpBtn.classList.add("pressed");
+      doJump();
     });
+    jumpBtn.addEventListener("pointerup", () => jumpBtn.classList.remove("pressed"));
+    jumpBtn.addEventListener("pointerleave", () => jumpBtn.classList.remove("pressed"));
 
-    document.querySelectorAll(".dpad-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setDirection(btn.dataset.dir));
+    duckBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!running) startGame();
+      setDuck(true);
     });
+    duckBtn.addEventListener("pointerup", () => setDuck(false));
+    duckBtn.addEventListener("pointerleave", () => setDuck(false));
+    duckBtn.addEventListener("pointercancel", () => setDuck(false));
 
     document.addEventListener("keydown", (e) => {
       if (modalBackdrop.classList.contains("open")) return;
-      const key = e.key.toLowerCase();
-      const map = {
-        arrowup: "up",
-        w: "up",
-        arrowdown: "down",
-        s: "down",
-        arrowleft: "left",
-        a: "left",
-        arrowright: "right",
-        d: "right"
-      };
-      if (map[key]) {
-        if (running || key.startsWith("arrow")) e.preventDefault();
-        if (running && !paused) setDirection(map[key]);
-      } else if (e.code === "Space" && running) {
-        e.preventDefault();
-        togglePause();
+      const k = e.key.toLowerCase();
+      if (k === "arrowup" || k === "w" || e.code === "Space") {
+        if (running || k === "arrowup") e.preventDefault();
+        if (running) doJump();
+      } else if (k === "arrowdown" || k === "s") {
+        if (running) {
+          e.preventDefault();
+          setDuck(true);
+        }
       }
     });
+    document.addEventListener("keyup", (e) => {
+      const k = e.key.toLowerCase();
+      if (k === "arrowdown" || k === "s") setDuck(false);
+    });
 
-    resetState();
+    resetGame();
   }
 
   /* ---------- Aplicar Idioma (ES / EN) ---------- */
@@ -760,7 +949,7 @@
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
 
-    const email = config.studio?.email || "hola@gamecraft.studio";
+    const email = config.studio?.email || "hola@foxogames.studio";
     const faqA4 = document.getElementById("faqA4");
     if (faqA4) {
       faqA4.innerHTML = `${dict["faq.a4Prefix"]}<code id="faqEmail" style="font-family:var(--gc-font-mono); color:var(--gc-accent);">${email}</code>${dict["faq.a4Suffix"]}`;
@@ -769,20 +958,20 @@
     const footerMeta = document.getElementById("footerMeta");
     if (footerMeta) {
       const year = config.studio?.year || 2026;
-      const name = config.studio?.name || "GameCraft";
+      const name = config.studio?.name || "FoxoGames";
       footerMeta.textContent = `© ${year} ${name} · ${dict["footer.meta"]}`;
     }
 
     renderCatalog(currentFilter);
     renderDonations();
     renderSocials();
-    updateSnakeTexts();
+    updateRunnerTexts();
     if (activeGameId && modalBackdrop.classList.contains("open")) {
       openModal(activeGameId);
     }
 
     try {
-      localStorage.setItem("gamecraft-lang", currentLang);
+      localStorage.setItem("foxogames-lang", currentLang);
     } catch {}
   }
 
