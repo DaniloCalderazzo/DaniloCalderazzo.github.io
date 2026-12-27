@@ -1,13 +1,12 @@
 ﻿/**
- * Catálogo de la familia *Craft de GameCraft (ES / EN).
- * Agrega nuevos juegos o cambia "status" ("disponible" | "desarrollo" | "proximamente").
+ * Catálogo de juegos de FoxoGames (sin sufijos, ES / EN).
+ * Cambia "status" entre "disponible" | "desarrollo" | "proximamente".
  */
-window.GAMECRAFT_GAMES = [
+window.FOXOGAMES_GAMES = [
   {
-    id: "sudokucraft",
-    name: "SudokuCraft",
-    prefix: "Sudoku",
-    suffix: "Craft",
+    id: "sudoku",
+    name: "Sudoku",
+    fullTitle: "Sudoku — FoxoGames",
     genre: { es: "Lógica · Sudoku", en: "Logic · Sudoku" },
     status: "disponible",
     statusLabel: { es: "Disponible", en: "Available" },
@@ -21,8 +20,8 @@ window.GAMECRAFT_GAMES = [
       en: "Minimalist Sudoku built dark-mode first. No banners, no interruptions, and thoughtful hints designed to help you learn."
     },
     fullDesc: {
-      es: "SudokuCraft elimina todo el ruido visual de las apps tradicionales de sudoku. Ofrece un tablero limpio de alto contraste, notas de lápiz fluidas, modo oscuro desde el inicio y cero publicidad. Ideal para partidas tranquilas con conexión o sin ella.",
-      en: "SudokuCraft removes all the visual clutter of traditional Sudoku apps. It features a clean high-contrast board, smooth pencil notes, native dark mode, and zero ads. Ideal for calm sessions online or offline."
+      es: "Sudoku — FoxoGames elimina todo el ruido visual de las apps tradicionales. Ofrece un tablero limpio de alto contraste, notas de lápiz fluidas, modo oscuro desde el inicio y cero publicidad. Ideal para partidas tranquilas online u offline.",
+      en: "Sudoku — FoxoGames removes all the visual clutter of traditional Sudoku apps. It features a clean high-contrast board, smooth pencil notes, native dark mode, and zero ads. Ideal for calm sessions online or offline."
     },
     features: {
       es: [
@@ -47,17 +46,64 @@ window.GAMECRAFT_GAMES = [
       en: ["ZERO ADS", "MADE WITH AI", "OFFLINE OK"]
     },
     ctaLabel: { es: "Jugar / Descargar", en: "Play / Download" },
-    ctaUrl: "#sudokucraft-destacado",
+    ctaUrl: "#sudoku-destacado",
     note: {
       es: "Enlace de descarga/store configurable desde web/data/games.js.",
       en: "Download/store link can be configured in web/data/games.js."
     }
   },
   {
-    id: "puzzlecraft",
-    name: "PuzzleCraft",
-    prefix: "Puzzle",
-    suffix: "Craft",
+    id: "running-fox",
+    name: "Running Fox",
+    fullTitle: "Running Fox — FoxoGames",
+    genre: { es: "Runner minimalista", en: "Minimal runner" },
+    status: "disponible",
+    statusLabel: { es: "Mini demo", en: "Mini demo" },
+    version: { es: "v0.8", en: "v0.8" },
+    session: "1–5 min",
+    icon: "logos/foxogames-emblema.svg",
+    featured: false,
+    shortDesc: {
+      es: "Corré con nuestro zorrito saltando troncos y agachándote bajo ramas. Probalo ahora mismo arriba en la portada.",
+      en: "Run with our little fox, jumping logs and ducking under branches. Try it right now in the hero above."
+    },
+    fullDesc: {
+      es: "Running Fox — FoxoGames es nuestro runner minimalista protagonizado por la mascota del estudio. Controles instantáneos de dos acciones (saltar y agacharse), velocidad progresiva suave y cero anuncios entre intentos.",
+      en: "Running Fox — FoxoGames is our minimalist runner starring the studio mascot. Instant two-action controls (jump and duck), smooth progressive speed, and zero ads between runs."
+    },
+    features: {
+      es: [
+        "Saltar y agacharse con respuesta inmediata en móvil y teclado",
+        "Protagonizado por el zorrito oficial de FoxoGames",
+        "Récord local guardado sin necesidad de cuenta",
+        "Ya jugable en versión mini en el Hero de esta web"
+      ],
+      en: [
+        "Instant jump and duck controls on mobile and keyboard",
+        "Starring the official FoxoGames fox mascot",
+        "Local high score saved without an account",
+        "Playable right now as a mini demo in the hero section"
+      ]
+    },
+    controls: {
+      es: "Saltar: ↑ / W / Espacio · Agacharse: ↓ / S · O botones táctiles",
+      en: "Jump: ↑ / W / Space · Duck: ↓ / S · Or touch buttons"
+    },
+    badges: {
+      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
+      en: ["ZERO ADS", "MADE WITH AI"]
+    },
+    ctaLabel: { es: "Jugar arriba", en: "Play above" },
+    ctaUrl: "#inicio",
+    note: {
+      es: "Versión completa en camino para móvil.",
+      en: "Full mobile version on the way."
+    }
+  },
+  {
+    id: "puzzle",
+    name: "Puzzle",
+    fullTitle: "Puzzle — FoxoGames",
     genre: { es: "Rompecabezas modular", en: "Modular puzzle" },
     status: "desarrollo",
     statusLabel: { es: "En desarrollo", en: "In progress" },
@@ -101,10 +147,9 @@ window.GAMECRAFT_GAMES = [
     }
   },
   {
-    id: "logiccraft",
-    name: "LogicCraft",
-    prefix: "Logic",
-    suffix: "Craft",
+    id: "logic",
+    name: "Logic",
+    fullTitle: "Logic — FoxoGames",
     genre: { es: "Nodos y deducción", en: "Nodes & deduction" },
     status: "desarrollo",
     statusLabel: { es: "En desarrollo", en: "In progress" },
@@ -117,8 +162,8 @@ window.GAMECRAFT_GAMES = [
       en: "Connect nodes, close logic circuits, and find the cleanest solution on each board."
     },
     fullDesc: {
-      es: "Inspirado en la claridad de los diagramas técnicos, LogicCraft transforma la lógica booleana en retos visuales intuitivos sin necesidad de tutoriales extensos.",
-      en: "Inspired by the clarity of technical diagrams, LogicCraft turns boolean logic into intuitive visual challenges without lengthy tutorials."
+      es: "Inspirado en la claridad de los diagramas técnicos, Logic — FoxoGames transforma la lógica booleana en retos visuales intuitivos sin tutoriales extensos.",
+      en: "Inspired by technical diagrams, Logic — FoxoGames turns boolean logic into intuitive visual challenges without lengthy tutorials."
     },
     features: {
       es: [
@@ -148,57 +193,9 @@ window.GAMECRAFT_GAMES = [
     }
   },
   {
-    id: "driftcraft",
-    name: "DriftCraft",
-    prefix: "Drift",
-    suffix: "Craft",
-    genre: { es: "Habilidad y precisión", en: "Skill & precision" },
-    status: "proximamente",
-    statusLabel: { es: "Próximamente", en: "Coming soon" },
-    version: { es: "concepto", en: "concept" },
-    session: "2–5 min",
-    icon: "family-icons/driftcraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Controlá el trazo y la velocidad en curvas minimalistas de un solo botón.",
-      en: "Master your line and speed through minimalist one-button curves."
-    },
-    fullDesc: {
-      es: "Un reto de precisión zen y ritmo fluido. Trazados limpios sobre fondo grafito donde solo importa el ángulo justo en el apex ámbar.",
-      en: "A calm, rhythmic precision challenge. Clean tracks over a graphite canvas where only the right angle into the amber apex matters."
-    },
-    features: {
-      es: [
-        "Control minimalista con un solo dedo o barra espaciadora",
-        "Pistas generadas con ritmo suave y progresivo",
-        "Sesiones rápidas con reinicio instantáneo"
-      ],
-      en: [
-        "Minimal one-finger or spacebar control",
-        "Tracks generated with smooth, progressive pacing",
-        "Quick sessions with instant restart"
-      ]
-    },
-    controls: {
-      es: "Mantener presionado para derrapar · Soltar para salir",
-      en: "Hold to drift · Release to exit"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Próximamente", en: "Coming soon" },
-    ctaUrl: "",
-    note: {
-      es: "En etapa de diseño conceptual.",
-      en: "In concept design stage."
-    }
-  },
-  {
-    id: "arcadecraft",
-    name: "ArcadeCraft",
-    prefix: "Arcade",
-    suffix: "Craft",
+    id: "arcade",
+    name: "Arcade",
+    fullTitle: "Arcade — FoxoGames",
     genre: { es: "Arcade minimalista", en: "Minimal arcade" },
     status: "proximamente",
     statusLabel: { es: "Próximamente", en: "Coming soon" },
@@ -216,19 +213,19 @@ window.GAMECRAFT_GAMES = [
     },
     features: {
       es: [
-        "Controles D-pad responsivos para móvil y teclado",
+        "Controles responsivos para móvil y teclado",
         "Récords locales sin necesidad de iniciar sesión",
         "Estética unificada con bajo consumo de batería"
       ],
       en: [
-        "Responsive D-pad controls for mobile and keyboard",
+        "Responsive controls for mobile and keyboard",
         "Local high scores with no sign-in required",
         "Unified aesthetic with low battery usage"
       ]
     },
     controls: {
-      es: "Flechas / WASD o D-pad táctil",
-      en: "Arrow keys / WASD or touch D-pad"
+      es: "Flechas / WASD o botones táctiles",
+      en: "Arrow keys / WASD or touch buttons"
     },
     badges: {
       es: ["SIN PUBLICIDAD", "HECHO CON IA"],
@@ -242,10 +239,9 @@ window.GAMECRAFT_GAMES = [
     }
   },
   {
-    id: "gridcraft",
-    name: "GridCraft",
-    prefix: "Grid",
-    suffix: "Craft",
+    id: "grid",
+    name: "Grid",
+    fullTitle: "Grid — FoxoGames",
     genre: { es: "Estrategia en grilla", en: "Grid strategy" },
     status: "proximamente",
     statusLabel: { es: "Próximamente", en: "Coming soon" },
@@ -289,10 +285,9 @@ window.GAMECRAFT_GAMES = [
     }
   },
   {
-    id: "rhythmcraft",
-    name: "RhythmCraft",
-    prefix: "Rhythm",
-    suffix: "Craft",
+    id: "rhythm",
+    name: "Rhythm",
+    fullTitle: "Rhythm — FoxoGames",
     genre: { es: "Pulso y ritmo", en: "Pulse & rhythm" },
     status: "proximamente",
     statusLabel: { es: "Próximamente", en: "Coming soon" },
@@ -305,8 +300,8 @@ window.GAMECRAFT_GAMES = [
       en: "Follow subtle visual and audio pulses in a calm, minimalist space free of harsh flashing effects."
     },
     fullDesc: {
-      es: "RhythmCraft busca la calma en la precisión: audio sintético limpio, respuesta táctil exacta y barras visuales que acompañan el compás.",
-      en: "RhythmCraft finds calm in precision: clean synth audio, crisp tactile response, and minimalist bars moving with the beat."
+      es: "Rhythm — FoxoGames busca la calma en la precisión: audio sintético limpio, respuesta táctil exacta y barras visuales que acompañan el compás.",
+      en: "Rhythm — FoxoGames finds calm in precision: clean synth audio, crisp tactile response, and minimalist bars moving with the beat."
     },
     features: {
       es: [
