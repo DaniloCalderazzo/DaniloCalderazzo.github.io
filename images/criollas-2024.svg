@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" fill="#F6E6D0"/>
+  <!-- Halftone sun -->
+  <circle cx="510" cy="88" r="64" fill="#FF4D1C" opacity="0.9"/>
+  <circle cx="510" cy="88" r="46" fill="#F0B400" opacity="0.85"/>
+  <!-- Diagonal festival bunting -->
+  <path d="M0 44 Q160 88 320 40 T640 52" fill="none" stroke="#151517" stroke-width="3"/>
+  <polygon points="40,56 64,61 50,88" fill="#FF4D1C" stroke="#151517" stroke-width="2"/>
+  <polygon points="96,65 120,66 108,94" fill="#151517"/>
+  <polygon points="154,65 178,61 168,90" fill="#F0B400" stroke="#151517" stroke-width="2"/>
+  <polygon points="214,55 238,49 229,79" fill="#FF4D1C" stroke="#151517" stroke-width="2"/>
+  <!-- Arena arches / Prado -->
+  <path d="M0 230 L640 230 L640 280 L0 280 Z" fill="#151517"/>
+  <path d="M20 230 C60 155 150 155 190 230" fill="#E8D2B5" stroke="#151517" stroke-width="4"/>
+  <path d="M170 230 C210 175 290 175 330 230" fill="#FF4D1C" stroke="#151517" stroke-width="4" opacity="0.85"/>
+  <!-- Handheld Android POS with thermal paper coming out -->
+  <g transform="translate(360,55) rotate(-7)">
+    <rect x="28" y="0" width="90" height="58" rx="4" fill="#FFFDF8" stroke="#151517" stroke-width="4"/>
+    <line x1="40" y1="16" x2="104" y2="16" stroke="#FF4D1C" stroke-width="4"/>
+    <line x1="40" y1="28" x2="90" y2="28" stroke="#151517" stroke-width="3"/>
+    <line x1="40" y1="40" x2="96" y2="40" stroke="#151517" stroke-width="3"/>
+    <rect x="0" y="48" width="146" height="162" rx="18" fill="#151517" stroke="#151517" stroke-width="4"/>
+    <rect x="14" y="68" width="118" height="106" rx="8" fill="#FF4D1C"/>
+    <rect x="26" y="84" width="94" height="24" rx="4" fill="#FFFDF8"/>
+    <rect x="26" y="120" width="42" height="40" rx="4" fill="#F0B400"/>
+    <rect x="78" y="120" width="42" height="40" rx="4" fill="#FFFDF8" opacity="0.9"/>
+    <circle cx="73" cy="191" r="7" fill="#F6E6D0"/>
+  </g>
+  <!-- Crowd dots -->
+  <g fill="#FFFDF8" opacity="0.85">
+    <circle cx="52" cy="250" r="9"/><circle cx="88" cy="254" r="8"/><circle cx="122" cy="248" r="10"/>
+    <circle cx="162" cy="255" r="9"/><circle cx="204" cy="250" r="8"/><circle cx="248" cy="252" r="10"/>
+    <circle cx="290" cy="256" r="8"/><circle cx="566" cy="248" r="9"/><circle cx="604" cy="254" r="8"/>
+  </g>
+</svg>

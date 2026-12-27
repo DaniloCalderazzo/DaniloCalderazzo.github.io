@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" fill="#EEE3FF"/>
+  <!-- Soundwaves / stage aura -->
+  <circle cx="170" cy="140" r="110" fill="#7438E8" opacity="0.18"/>
+  <circle cx="170" cy="140" r="76" fill="#7438E8" opacity="0.26"/>
+  <!-- Fanned Multi-date Tickets -->
+  <g transform="translate(275,155) rotate(-18)">
+    <rect x="-110" y="-70" width="180" height="92" rx="10" fill="#FF4D1C" stroke="#151517" stroke-width="4"/>
+    <rect x="-92" y="-50" width="76" height="14" rx="3" fill="#FFFDF8"/>
+    <line x1="20" y1="-70" x2="20" y2="22" stroke="#151517" stroke-width="3" stroke-dasharray="6 5"/>
+  </g>
+  <g transform="translate(325,148) rotate(-4)">
+    <rect x="-100" y="-70" width="188" height="96" rx="10" fill="#F0B400" stroke="#151517" stroke-width="4"/>
+    <rect x="-80" y="-48" width="90" height="16" rx="3" fill="#151517"/>
+    <line x1="34" y1="-70" x2="34" y2="26" stroke="#151517" stroke-width="3" stroke-dasharray="6 5"/>
+  </g>
+  <g transform="translate(375,146) rotate(11)">
+    <rect x="-95" y="-68" width="194" height="102" rx="10" fill="#7438E8" stroke="#151517" stroke-width="4"/>
+    <rect x="-76" y="-44" width="102" height="16" rx="3" fill="#FFFDF8"/>
+    <rect x="-76" y="-18" width="64" height="12" rx="3" fill="#F0B400"/>
+    <line x1="46" y1="-68" x2="46" y2="34" stroke="#FFFDF8" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle cx="72" cy="8" r="10" fill="#FFFDF8"/>
+  </g>
+  <!-- Guitar pick / stage star accents -->
+  <path d="M98 62 l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7 l16 -7 z" fill="#FF4D1C" stroke="#151517" stroke-width="2"/>
+  <path d="M556 54 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z" fill="#7438E8" stroke="#151517" stroke-width="2"/>
+  <rect x="0" y="232" width="640" height="48" fill="#151517"/>
+</svg>

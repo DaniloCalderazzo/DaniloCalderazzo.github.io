@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280">
+  <rect width="640" height="280" fill="#FAF0D2"/>
+  <!-- Retro stripes -->
+  <rect x="0" y="0" width="640" height="280" fill="none"/>
+  <circle cx="140" cy="120" r="96" fill="#F0B400" opacity="0.85"/>
+  <circle cx="140" cy="120" r="68" fill="#FF4D1C" opacity="0.35"/>
+  <!-- Festival tent silhouette -->
+  <polygon points="40,235 160,108 280,235" fill="#151517"/>
+  <polygon points="86,235 160,108 234,235" fill="#F0B400"/>
+  <polygon points="128,235 160,108 192,235" fill="#FF4D1C"/>
+  <!-- String lights -->
+  <path d="M220 55 Q390 110 620 40" fill="none" stroke="#151517" stroke-width="3"/>
+  <circle cx="265" cy="70" r="8" fill="#F0B400" stroke="#151517" stroke-width="2"/>
+  <circle cx="330" cy="84" r="8" fill="#FFFDF8" stroke="#151517" stroke-width="2"/>
+  <circle cx="400" cy="86" r="8" fill="#FF4D1C" stroke="#151517" stroke-width="2"/>
+  <circle cx="470" cy="76" r="8" fill="#F0B400" stroke="#151517" stroke-width="2"/>
+  <circle cx="540" cy="59" r="8" fill="#FFFDF8" stroke="#151517" stroke-width="2"/>
+  <!-- Ground bar -->
+  <rect x="0" y="232" width="640" height="48" fill="#151517"/>
+  <!-- Retro POS Card Terminal -->
+  <g transform="translate(360,64) rotate(5)">
+    <rect x="0" y="0" width="150" height="175" rx="16" fill="#151517"/>
+    <rect x="16" y="18" width="118" height="62" rx="8" fill="#F0B400" stroke="#FFFDF8" stroke-width="3"/>
+    <path d="M40 50 L62 66 L108 32" fill="none" stroke="#151517" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Keypad -->
+    <g fill="#FAF0D2">
+      <rect x="20" y="96" width="28" height="16" rx="3"/><rect x="61" y="96" width="28" height="16" rx="3"/><rect x="102" y="96" width="28" height="16" rx="3"/>
+      <rect x="20" y="120" width="28" height="16" rx="3"/><rect x="61" y="120" width="28" height="16" rx="3"/><rect x="102" y="120" width="28" height="16" rx="3"/>
+      <rect x="20" y="144" width="69" height="16" rx="3" fill="#00A876"/>
+      <rect x="102" y="144" width="28" height="16" rx="3" fill="#FF4D1C"/>
+    </g>
+    <!-- Card sliding -->
+    <rect x="128" y="34" width="76" height="48" rx="7" fill="#FF4D1C" stroke="#151517" stroke-width="3" transform="rotate(-14 128 34)"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M312 128 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z" fill="#151517"/>
+</svg>
