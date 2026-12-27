@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foxo Games — Intro Animado (GIF + MP4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0E1014;
+      color: #F4F4F5;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      padding: 26px 16px 60px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .head {
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #262A33;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F59E0B;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: clamp(24px, 5vw, 32px); letter-spacing: -0.03em; margin-bottom: 4px; }
+    h1 span { color: #F59E0B; }
+    .sub { font-size: 13px; color: #A1A1AA; }
+
+    .card {
+      background: #14161A;
+      border: 1px solid #262A33;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .card video,
+    .card img {
+      width: 100%;
+      display: block;
+      background: #050608;
+    }
+    .meta {
+      padding: 12px 16px;
+      border-top: 1px solid #262A33;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A1A1AA;
+    }
+    .tag {
+      color: #4ADE80;
+      margin-left: 6px;
+    }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: #F59E0B;
+      color: #0E1014;
+      text-decoration: none;
+    }
+    .btn.alt {
+      background: #0E1014;
+      color: #F4F4F5;
+      border: 1px solid #262A33;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker">Intro Oficial · Morph Geométrico (5s)</div>
+      <h1>Foxo <span>Games</span></h1>
+      <p class="sub">Versiones livianas listas para web, redes, README y apps.</p>
+    </div>
+
+    <div class="card">
+      <video src="foxo-games-intro-web.mp4" autoplay muted loop playsinline controls></video>
+      <div class="meta">
+        <span>MP4 Web 720p · 377 KB <strong class="tag">★ Más liviano y HD</strong></span>
+        <a class="btn" href="foxo-games-intro-web.mp4" download>↓ MP4 Web</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="foxo-games-intro-mini.gif" alt="Foxo Games Intro GIF Mini" />
+      <div class="meta">
+        <span>GIF Mini · 480px · 10fps · 1.19 MB</span>
+        <a class="btn alt" href="foxo-games-intro-mini.gif" download>↓ GIF Mini</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="foxo-games-intro.gif" alt="Foxo Games Intro GIF Estándar" />
+      <div class="meta">
+        <span>GIF Estándar · 640px · 12fps · 2.67 MB</span>
+        <a class="btn alt" href="foxo-games-intro.gif" download>↓ GIF 640px</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
