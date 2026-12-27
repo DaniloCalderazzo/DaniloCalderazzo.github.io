@@ -274,8 +274,8 @@ a { color: inherit; }
   margin-top: 28px;
 }
 
-/* ---------- Snake Mini-game ---------- */
-.snake-card {
+/* ---------- Running Fox Mini-game ---------- */
+.runner-card {
   background: var(--gc-panel);
   border: 1px solid var(--gc-border);
   border-radius: var(--gc-radius-lg);
@@ -285,10 +285,10 @@ a { color: inherit; }
   gap: 12px;
   box-shadow: var(--gc-shadow-md);
   width: 100%;
-  max-width: 380px;
+  max-width: 460px;
   justify-self: end;
 }
-.snake-hud {
+.runner-hud {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -298,35 +298,35 @@ a { color: inherit; }
   letter-spacing: 0.06em;
   color: var(--gc-fg-subtle);
 }
-.snake-title {
+.runner-title {
   color: var(--gc-fg);
   font-weight: 600;
 }
-.snake-title span { color: var(--gc-accent); }
-.snake-scores {
+.runner-title span { color: var(--gc-accent); }
+.runner-scores {
   display: flex;
   gap: 12px;
 }
-.snake-scores strong {
+.runner-scores strong {
   color: var(--gc-accent);
   font-weight: 600;
   margin-left: 3px;
 }
-.snake-stage {
+.runner-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 440 / 230;
   border-radius: var(--gc-radius-md);
   overflow: hidden;
   border: 1px solid var(--gc-border);
   background: var(--gc-bg);
 }
-#snakeCanvas {
+#runnerCanvas {
   display: block;
   width: 100%;
   height: 100%;
 }
-.snake-overlay {
+.runner-overlay {
   position: absolute;
   inset: 0;
   display: flex;
@@ -334,63 +334,70 @@ a { color: inherit; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: color-mix(in srgb, var(--gc-bg) 84%, transparent);
+  background: color-mix(in srgb, var(--gc-bg) 82%, transparent);
   backdrop-filter: blur(4px);
   text-align: center;
-  padding: 16px;
+  padding: 14px;
 }
-.snake-overlay.hidden { display: none; }
-.snake-overlay strong {
+.runner-overlay.hidden { display: none; }
+.runner-overlay strong {
   font-family: var(--gc-font-display);
   font-size: 22px;
   letter-spacing: -0.02em;
 }
-.snake-overlay small {
+.runner-overlay small {
   font-family: var(--gc-font-mono);
   font-size: 11px;
   color: var(--gc-fg-muted);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
-.snake-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.snake-hint {
-  font-family: var(--gc-font-mono);
-  font-size: 10.5px;
-  color: var(--gc-fg-subtle);
-}
-.snake-dpad {
+.runner-controls {
   display: grid;
-  grid-template-columns: repeat(3, 30px);
-  grid-template-rows: repeat(2, 28px);
-  gap: 4px;
-  flex-shrink: 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
-.dpad-btn {
-  border-radius: 6px;
+.runner-btn {
+  font-family: var(--gc-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 11px 12px;
+  border-radius: var(--gc-radius-md);
   border: 1px solid var(--gc-border);
   background: var(--gc-bg);
-  color: var(--gc-fg-muted);
-  font-size: 10px;
+  color: var(--gc-fg);
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
   transition: all 0.12s ease;
 }
-.dpad-btn:hover,
-.dpad-btn:active {
+.runner-btn:hover,
+.runner-btn:active,
+.runner-btn.pressed {
   border-color: var(--gc-accent-border);
   color: var(--gc-accent);
   background: var(--gc-accent-soft);
 }
-.dpad-up { grid-column: 2; grid-row: 1; }
-.dpad-left { grid-column: 1; grid-row: 2; }
-.dpad-down { grid-column: 2; grid-row: 2; }
-.dpad-right { grid-column: 3; grid-row: 2; }
+.runner-hint {
+  font-family: var(--gc-font-mono);
+  font-size: 10.5px;
+  color: var(--gc-fg-subtle);
+  text-align: center;
+}
+
+.intro-video-wrap {
+  margin-bottom: 18px;
+  border-radius: var(--gc-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gc-border);
+  background: #050608;
+}
+.intro-video-wrap video {
+  width: 100%;
+  display: block;
+}
 
 /* ---------- Socials ---------- */
 .socials-grid {
@@ -997,9 +1004,9 @@ a { color: inherit; }
   .spotlight-card {
     grid-template-columns: 1fr;
   }
-  .snake-card {
+  .runner-card {
     justify-self: start;
-    max-width: 400px;
+    max-width: 480px;
   }
   .pillars-grid,
   .catalog-grid,
@@ -1027,7 +1034,7 @@ a { color: inherit; }
   .donate-buttons {
     grid-template-columns: 1fr;
   }
-  .snake-card { max-width: 100%; }
+  .runner-card { max-width: 100%; }
   .about-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .spotlight-card,
   .about-copy,
