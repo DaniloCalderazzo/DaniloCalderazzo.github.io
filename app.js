@@ -320,9 +320,9 @@
           <article class="game-card ${game.featured ? "featured" : ""}">
             <div class="game-card-top">
               <div class="game-identity">
-                <img src="${game.icon}" alt="Icon ${game.name}" loading="lazy" />
+                <img src="${game.icon}" alt="Icon ${pick(game.name, currentLang)}" loading="lazy" />
                 <div>
-                  <div class="game-name">${game.name}</div>
+                  <div class="game-name">${pick(game.name, currentLang)}</div>
                   <div class="game-genre">${pick(game.genre, currentLang)} · FoxoGames</div>
                 </div>
               </div>
@@ -368,8 +368,8 @@
     const dict = UI_I18N[currentLang];
 
     modalIcon.src = game.icon;
-    modalIcon.alt = `Icon ${game.name}`;
-    modalTitle.innerHTML = `${game.name} <span>— FoxoGames</span>`;
+    modalIcon.alt = `Icon ${pick(game.name, currentLang)}`;
+    modalTitle.innerHTML = `${pick(game.name, currentLang)} <span>— FoxoGames</span>`;
     modalMeta.textContent = `${pick(game.genre, currentLang)} · ${pick(game.version, currentLang)} · ${game.session}`;
     const badges = pick(game.badges, currentLang) || [];
     modalBadges.innerHTML = [
