@@ -1,13 +1,13 @@
 ﻿/**
- * Catálogo de juegos de FoxoGames (sin sufijos, ES / EN).
+ * Catálogo real de juegos de FoxoGames (ES / EN).
  * Cambia "status" entre "disponible" | "desarrollo" | "proximamente".
  */
 window.FOXOGAMES_GAMES = [
   {
     id: "sudoku",
-    name: "Sudoku",
-    fullTitle: "Sudoku — FoxoGames",
-    genre: { es: "Lógica · Sudoku", en: "Logic · Sudoku" },
+    name: { es: "Sudoku", en: "Sudoku" },
+    fullTitle: { es: "Sudoku — FoxoGames", en: "Sudoku — FoxoGames" },
+    genre: { es: "Lógica · Tablero 9×9", en: "Logic · 9×9 Board" },
     status: "disponible",
     statusLabel: { es: "Disponible", en: "Available" },
     version: { es: "v1.0", en: "v1.0" },
@@ -45,7 +45,7 @@ window.FOXOGAMES_GAMES = [
       es: ["SIN PUBLICIDAD", "HECHO CON IA", "OFFLINE OK"],
       en: ["ZERO ADS", "MADE WITH AI", "OFFLINE OK"]
     },
-    ctaLabel: { es: "Jugar / Descargar", en: "Play / Download" },
+    ctaLabel: { es: "Ver ficha", en: "View details" },
     ctaUrl: "#sudoku-destacado",
     note: {
       es: "Enlace de descarga/store configurable desde web/data/games.js.",
@@ -53,9 +53,193 @@ window.FOXOGAMES_GAMES = [
     }
   },
   {
+    id: "mahjong",
+    name: { es: "Mahjong", en: "Mahjong" },
+    fullTitle: { es: "Mahjong — FoxoGames", en: "Mahjong — FoxoGames" },
+    genre: { es: "Pares · Clásico relax", en: "Pairs · Classic relax" },
+    status: "disponible",
+    statusLabel: { es: "Disponible", en: "Available" },
+    version: { es: "v1.0", en: "v1.0" },
+    session: "5–15 min",
+    icon: "family-icons/mahjong.svg",
+    featured: false,
+    shortDesc: {
+      es: "Emparejá fichas libres en tableros elegantes y despejados. Sin apuros, sin banners y a tu propio ritmo.",
+      en: "Match open tiles across clean, uncluttered boards. No rush, no banners, at your own pace."
+    },
+    fullDesc: {
+      es: "Mahjong — FoxoGames reinterpreta el clásico solitario de fichas con alto contraste, símbolos claros y una atmósfera oscura tranquila para desconectar sin interrupciones publicitarias.",
+      en: "Mahjong — FoxoGames reimagines the classic tile solitaire with crisp contrast, readable symbols, and a calm dark atmosphere with zero ad interruptions."
+    },
+    features: {
+      es: [
+        "Fichas nítidas de lectura inmediata en pantalla chica",
+        "Partidas sin cronómetro invasivo ni anuncios entre niveles",
+        "Guardado local automático y juego 100% offline"
+      ],
+      en: [
+        "Crisp tiles easy to read on mobile screens",
+        "No stressful timers or ads between boards",
+        "Automatic local saving and 100% offline play"
+      ]
+    },
+    controls: {
+      es: "Toque o clic en dos fichas libres idénticas para emparejarlas",
+      en: "Tap or click two matching free tiles to clear them"
+    },
+    badges: {
+      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
+      en: ["ZERO ADS", "MADE WITH AI"]
+    },
+    ctaLabel: { es: "Apoyar desarrollo", en: "Support development" },
+    ctaUrl: "#donar",
+    note: {
+      es: "Enlace de descarga configurable desde web/data/games.js.",
+      en: "Download link configurable in web/data/games.js."
+    }
+  },
+  {
+    id: "buscaminas",
+    name: { es: "Buscaminas", en: "Minesweeper" },
+    fullTitle: { es: "Buscaminas — FoxoGames", en: "Minesweeper — FoxoGames" },
+    genre: { es: "Deducción · Clásico", en: "Deduction · Classic" },
+    status: "disponible",
+    statusLabel: { es: "Disponible", en: "Available" },
+    version: { es: "v1.0", en: "v1.0" },
+    session: "2–10 min",
+    icon: "family-icons/buscaminas.svg",
+    featured: false,
+    shortDesc: {
+      es: "El clásico de deducción lógica, depurado al máximo: controles cómodos para celular, modo oscuro y cero anuncios.",
+      en: "The classic logic game stripped down to essentials: mobile-friendly controls, dark mode, and zero ads."
+    },
+    fullDesc: {
+      es: "Buscaminas — FoxoGames trae de vuelta el placer de despejar un tablero con pura lógica. Incluye banderas rápidas, primera jugada segura y una estética minimalista que no cansa la vista.",
+      en: "Minesweeper — FoxoGames brings back the satisfaction of clearing a board with pure logic. Includes quick flags, safe first tap, and an eye-friendly minimal aesthetic."
+    },
+    features: {
+      es: [
+        "Primera jugada siempre segura para no perder por azar",
+        "Modo bandera pensado para jugar cómodo con una mano",
+        "Tiempos récord guardados localmente sin cuenta"
+      ],
+      en: [
+        "Safe first move so you never lose to pure luck",
+        "Quick-flag toggle designed for one-handed mobile play",
+        "Best times saved locally without an account"
+      ]
+    },
+    controls: {
+      es: "Toque para despejar · Mantener o modo bandera para marcar mina",
+      en: "Tap to reveal · Hold or flag mode to mark a mine"
+    },
+    badges: {
+      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
+      en: ["ZERO ADS", "MADE WITH AI"]
+    },
+    ctaLabel: { es: "Apoyar desarrollo", en: "Support development" },
+    ctaUrl: "#donar",
+    note: {
+      es: "Enlace de descarga configurable desde web/data/games.js.",
+      en: "Download link configurable in web/data/games.js."
+    }
+  },
+  {
+    id: "flowpipes",
+    name: { es: "Flow Pipes", en: "Flow Pipes" },
+    fullTitle: { es: "Flow Pipes — FoxoGames", en: "Flow Pipes — FoxoGames" },
+    genre: { es: "Puzzles · Conexiones", en: "Puzzles · Connections" },
+    status: "disponible",
+    statusLabel: { es: "Disponible", en: "Available" },
+    version: { es: "v1.0", en: "v1.0" },
+    session: "3–10 min",
+    icon: "family-icons/flowpipes.svg",
+    featured: false,
+    shortDesc: {
+      es: "Uní cada par de nodos con tuberías sin cruzarlas y llená toda la grilla. Fluido, relajante y sin publicidad.",
+      en: "Connect matching nodes with pipes without crossing and fill the board. Smooth, relaxing, and ad-free."
+    },
+    fullDesc: {
+      es: "Flow Pipes — FoxoGames ofrece cientos de tableros minimalistas de dificultad progresiva donde el trazado táctil es inmediato y placentero, sin anuncios entre nivel y nivel.",
+      en: "Flow Pipes — FoxoGames offers clean, progressive pipe-connection puzzles with crisp touch controls and zero ads between levels."
+    },
+    features: {
+      es: [
+        "Trazado táctil fluido pensado para celular",
+        "Colores de alto contraste con foco en claridad",
+        "Sin límite de energía ni anuncios al pasar de nivel"
+      ],
+      en: [
+        "Smooth touch drawing built for mobile",
+        "High-contrast colors focused on clarity",
+        "No energy bars or ads between levels"
+      ]
+    },
+    controls: {
+      es: "Deslizá el dedo o mouse desde un nodo hasta su par",
+      en: "Drag from one node to its matching pair"
+    },
+    badges: {
+      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
+      en: ["ZERO ADS", "MADE WITH AI"]
+    },
+    ctaLabel: { es: "Apoyar desarrollo", en: "Support development" },
+    ctaUrl: "#donar",
+    note: {
+      es: "Enlace de descarga configurable desde web/data/games.js.",
+      en: "Download link configurable in web/data/games.js."
+    }
+  },
+  {
+    id: "blockblast",
+    name: { es: "Block Blast", en: "Block Blast" },
+    fullTitle: { es: "Block Blast — FoxoGames", en: "Block Blast — FoxoGames" },
+    genre: { es: "Bloques · Estrategia", en: "Blocks · Strategy" },
+    status: "disponible",
+    statusLabel: { es: "Disponible", en: "Available" },
+    version: { es: "v1.0", en: "v1.0" },
+    session: "3–15 min",
+    icon: "family-icons/blockblast.svg",
+    featured: false,
+    shortDesc: {
+      es: "Encastrá bloques, completá filas y columnas y rompélos en cadena — todo en modo oscuro y sin pop-ups.",
+      en: "Place blocks, clear rows and columns, and chain combos—all in dark mode with zero pop-ups."
+    },
+    fullDesc: {
+      es: "Block Blast — FoxoGames lleva uno de los géneros más adictivos del celular a un entorno limpio, calmo y sin anuncios forzados ni pantallas saturadas.",
+      en: "Block Blast — FoxoGames brings a mobile favorite into a calm, uncluttered dark-mode experience with zero forced ads."
+    },
+    features: {
+      es: [
+        "Colocación precisa con vista previa de línea a despejar",
+        "Sistema de combos limpio y récord local",
+        "Sin videos obligatorios para revivir ni banners"
+      ],
+      en: [
+        "Snappy placement with line-clear preview",
+        "Clean combo system and local high score",
+        "No forced revive videos or banner ads"
+      ]
+    },
+    controls: {
+      es: "Arrastrá cada pieza hacia la grilla para encastrarla",
+      en: "Drag each piece onto the grid to fit it"
+    },
+    badges: {
+      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
+      en: ["ZERO ADS", "MADE WITH AI"]
+    },
+    ctaLabel: { es: "Apoyar desarrollo", en: "Support development" },
+    ctaUrl: "#donar",
+    note: {
+      es: "Enlace de descarga configurable desde web/data/games.js.",
+      en: "Download link configurable in web/data/games.js."
+    }
+  },
+  {
     id: "running-fox",
-    name: "Running Fox",
-    fullTitle: "Running Fox — FoxoGames",
+    name: { es: "Running Fox", en: "Running Fox" },
+    fullTitle: { es: "Running Fox — FoxoGames", en: "Running Fox — FoxoGames" },
     genre: { es: "Runner minimalista", en: "Minimal runner" },
     status: "disponible",
     statusLabel: { es: "Mini demo", en: "Mini demo" },
@@ -98,236 +282,6 @@ window.FOXOGAMES_GAMES = [
     note: {
       es: "Versión completa en camino para móvil.",
       en: "Full mobile version on the way."
-    }
-  },
-  {
-    id: "puzzle",
-    name: "Puzzle",
-    fullTitle: "Puzzle — FoxoGames",
-    genre: { es: "Rompecabezas modular", en: "Modular puzzle" },
-    status: "desarrollo",
-    statusLabel: { es: "En desarrollo", en: "In progress" },
-    version: { es: "v0.4 alpha", en: "v0.4 alpha" },
-    session: "3–10 min",
-    icon: "family-icons/puzzlecraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Encastra piezas geométricas en silencio. Niveles breves generados y curados con asistencia de IA.",
-      en: "Snap geometric pieces together in peace. Short levels generated and curated with AI assistance."
-    },
-    fullDesc: {
-      es: "Un rompecabezas espacial de reglas simples y dificultad progresiva. Sin temporizadores invasivos ni penalizaciones por experimentar: pensá, encastrá y resolvé a tu ritmo.",
-      en: "A spatial puzzle with simple rules and progressive difficulty. No stressful timers or penalties for experimenting—think, snap, and solve at your own pace."
-    },
-    features: {
-      es: [
-        "Niveles cortos ideales para pausas de 5 minutos",
-        "Retroalimentación sonora y háptica discreta",
-        "Curva de dificultad calibrada para evitar frustración"
-      ],
-      en: [
-        "Short levels ideal for 5-minute breaks",
-        "Subtle sound and haptic feedback",
-        "Difficulty curve tuned to stay relaxing"
-      ]
-    },
-    controls: {
-      es: "Arrastrar y soltar piezas · R o doble toque para rotar",
-      en: "Drag and drop pieces · R or double tap to rotate"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Ver estado", en: "View status" },
-    ctaUrl: "",
-    note: {
-      es: "Actualmente en prototipo interno.",
-      en: "Currently in internal prototype."
-    }
-  },
-  {
-    id: "logic",
-    name: "Logic",
-    fullTitle: "Logic — FoxoGames",
-    genre: { es: "Nodos y deducción", en: "Nodes & deduction" },
-    status: "desarrollo",
-    statusLabel: { es: "En desarrollo", en: "In progress" },
-    version: { es: "v0.2 alpha", en: "v0.2 alpha" },
-    session: "5–15 min",
-    icon: "family-icons/logiccraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Conectá nodos, cerrá circuitos lógicos y descubrí la solución mínima en cada tablero.",
-      en: "Connect nodes, close logic circuits, and find the cleanest solution on each board."
-    },
-    fullDesc: {
-      es: "Inspirado en la claridad de los diagramas técnicos, Logic — FoxoGames transforma la lógica booleana en retos visuales intuitivos sin tutoriales extensos.",
-      en: "Inspired by technical diagrams, Logic — FoxoGames turns boolean logic into intuitive visual challenges without lengthy tutorials."
-    },
-    features: {
-      es: [
-        "Interfaz inspirada en herramientas de diseño técnico",
-        "Soluciones óptimas con puntuación por simplicidad",
-        "Sin límite de tiempo ni anuncios entre niveles"
-      ],
-      en: [
-        "Interface inspired by technical design tools",
-        "Optimal solutions scored for simplicity",
-        "No time limits or ads between levels"
-      ]
-    },
-    controls: {
-      es: "Clic o toque en nodos para trazar conexiones",
-      en: "Click or tap nodes to draw connections"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Ver estado", en: "View status" },
-    ctaUrl: "",
-    note: {
-      es: "Próxima beta abierta planificada.",
-      en: "Open beta planned soon."
-    }
-  },
-  {
-    id: "arcade",
-    name: "Arcade",
-    fullTitle: "Arcade — FoxoGames",
-    genre: { es: "Arcade minimalista", en: "Minimal arcade" },
-    status: "proximamente",
-    statusLabel: { es: "Próximamente", en: "Coming soon" },
-    version: { es: "concepto", en: "concept" },
-    session: "1–5 min",
-    icon: "family-icons/arcadecraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Micro-juegos clásicos reinventados con estética limpia, controles exactos y cero anuncios.",
-      en: "Classic micro-games reimagined with clean visuals, crisp controls, and zero ads."
-    },
-    fullDesc: {
-      es: "Una colección de partidas cortas inspiradas en la era dorada del arcade, depuradas al máximo para que el diseño nunca estorbe la jugabilidad.",
-      en: "A collection of bite-sized games inspired by the golden age of arcade, stripped down so visuals never get in the way of play."
-    },
-    features: {
-      es: [
-        "Controles responsivos para móvil y teclado",
-        "Récords locales sin necesidad de iniciar sesión",
-        "Estética unificada con bajo consumo de batería"
-      ],
-      en: [
-        "Responsive controls for mobile and keyboard",
-        "Local high scores with no sign-in required",
-        "Unified aesthetic with low battery usage"
-      ]
-    },
-    controls: {
-      es: "Flechas / WASD o botones táctiles",
-      en: "Arrow keys / WASD or touch buttons"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Próximamente", en: "Coming soon" },
-    ctaUrl: "",
-    note: {
-      es: "En etapa de diseño conceptual.",
-      en: "In concept design stage."
-    }
-  },
-  {
-    id: "grid",
-    name: "Grid",
-    fullTitle: "Grid — FoxoGames",
-    genre: { es: "Estrategia en grilla", en: "Grid strategy" },
-    status: "proximamente",
-    statusLabel: { es: "Próximamente", en: "Coming soon" },
-    version: { es: "concepto", en: "concept" },
-    session: "10–15 min",
-    icon: "family-icons/gridcraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Estrategia por turnos sobre tableros compactos donde cada movimiento cuenta.",
-      en: "Turn-based strategy on compact boards where every single move matters."
-    },
-    fullDesc: {
-      es: "Decisiones tácticas puras en tableros de lectura inmediata. Sin microtransacciones, sin energía diaria y con partidas que se guardan al instante.",
-      en: "Pure tactical decisions on readable boards. No microtransactions, no energy bars, and games that save instantly."
-    },
-    features: {
-      es: [
-        "Partidas breves por turnos sin esperas artificiales",
-        "IA rival justa y predecible para practicar tácticas",
-        "Estética geométrica de alto contraste"
-      ],
-      en: [
-        "Short turn-based matches with no artificial waits",
-        "Fair, predictable AI rival to sharpen your tactics",
-        "High-contrast geometric aesthetic"
-      ]
-    },
-    controls: {
-      es: "Seleccionar pieza y destino con toque o clic",
-      en: "Tap or click a piece and its destination"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Próximamente", en: "Coming soon" },
-    ctaUrl: "",
-    note: {
-      es: "En etapa de diseño conceptual.",
-      en: "In concept design stage."
-    }
-  },
-  {
-    id: "rhythm",
-    name: "Rhythm",
-    fullTitle: "Rhythm — FoxoGames",
-    genre: { es: "Pulso y ritmo", en: "Pulse & rhythm" },
-    status: "proximamente",
-    statusLabel: { es: "Próximamente", en: "Coming soon" },
-    version: { es: "concepto", en: "concept" },
-    session: "2–6 min",
-    icon: "family-icons/rhythmcraft.svg",
-    featured: false,
-    shortDesc: {
-      es: "Seguí pulsos visuales y sonoros sutiles en un entorno minimalista libre de estímulos saturados.",
-      en: "Follow subtle visual and audio pulses in a calm, minimalist space free of harsh flashing effects."
-    },
-    fullDesc: {
-      es: "Rhythm — FoxoGames busca la calma en la precisión: audio sintético limpio, respuesta táctil exacta y barras visuales que acompañan el compás.",
-      en: "Rhythm — FoxoGames finds calm in precision: clean synth audio, crisp tactile response, and minimalist bars moving with the beat."
-    },
-    features: {
-      es: [
-        "Sincronización audiovisual limpia y de baja latencia",
-        "Paleta cálida pensada para no cansar la vista",
-        "Sin efectos estroboscópicos invasivos"
-      ],
-      en: [
-        "Clean, low-latency audio-visual sync",
-        "Warm palette designed to prevent eye strain",
-        "No harsh strobe effects"
-      ]
-    },
-    controls: {
-      es: "Toque o teclas J / K / Espacio al ritmo",
-      en: "Tap or press J / K / Space on the beat"
-    },
-    badges: {
-      es: ["SIN PUBLICIDAD", "HECHO CON IA"],
-      en: ["ZERO ADS", "MADE WITH AI"]
-    },
-    ctaLabel: { es: "Próximamente", en: "Coming soon" },
-    ctaUrl: "",
-    note: {
-      es: "En etapa de diseño conceptual.",
-      en: "In concept design stage."
     }
   }
 ];
