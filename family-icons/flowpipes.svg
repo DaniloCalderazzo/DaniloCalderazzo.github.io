@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Flow Pipes Icon">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14161A" stroke="#262A33" stroke-width="1.5"/>
+  <!-- Tubería neutra de fondo -->
+  <path d="M18 46H46" stroke="#363C49" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="46" cy="46" r="4.5" fill="#F4F4F5" opacity="0.5"/>
+  <!-- Flujo principal conectado (ámbar) -->
+  <path d="M18 18H30C34 18 36 20 36 24V28C36 32 38 34 42 34H46" stroke="#F59E0B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nodos extremos -->
+  <circle cx="18" cy="18" r="6" fill="#F4F4F5"/>
+  <circle cx="18" cy="18" r="2.8" fill="#F59E0B"/>
+  <circle cx="46" cy="34" r="6" fill="#F59E0B"/>
+  <circle cx="46" cy="34" r="2.6" fill="#0E1014"/>
+</svg>
