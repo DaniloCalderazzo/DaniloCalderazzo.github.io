@@ -41,6 +41,14 @@
       "pillars.p3.title": "Transparencia creativa",
       "pillars.p3.desc":
         "Combinamos criterio humano de diseño con herramientas de IA para iterar más rápido y mantener cada juego liviano y gratuito.",
+      "manifesto.kicker": "Nuestra causa",
+      "manifesto.title": "Derribemos los muros de pago",
+      "manifesto.desc":
+        "La industria de juegos para móviles está llena de muros de pago que nosotros queremos derribar. Para eso precisamos tu ayuda, ya sea compartiendo nuestro proyecto, donando o simplemente jugando.",
+      "manifesto.share": "Compartir",
+      "manifesto.donate": "Donar",
+      "manifesto.play": "Jugar",
+      "manifesto.shared": "Enlace copiado para compartir",
       "catalog.kicker": "02 / Catálogo",
       "catalog.title": "Juegos de FoxoGames",
       "catalog.filterAll": "Todos",
@@ -85,19 +93,19 @@
         "Compartimos prototipos, el proceso de desarrollo con IA y cada nuevo lanzamiento sin anuncios.",
       "faq.kicker": "06 / Preguntas Frecuentes",
       "faq.title": "Dudas rápidas",
-      "faq.q1": "¿De verdad los juegos no tienen publicidad?",
+      "faq.q1": "¿En serio no tienen ni un solo anuncio?",
       "faq.a1":
-        "Sí. Ningún juego de FoxoGames incluye banners, anuncios intersticiales ni videos recompensados. El proyecto se sostiene mediante donaciones voluntarias de quienes lo disfrutan.",
-      "faq.q2": "¿Cómo usan inteligencia artificial en el desarrollo?",
+        "¡En serio! Ni banners, ni videos de 30 segundos para seguir jugando, ni trucos escondidos. Queremos que abras un juego para despejarte, no para cerrar ventanitas.",
+      "faq.q2": "¿Y cómo hacen para usar IA sin perder el toque humano?",
       "faq.a2":
-        "Usamos IA como asistente de programación, prototipado de niveles, validación de reglas y exploración de ideas. Cada título se diseña, pule y prueba buscando una experiencia limpia y coherente.",
-      "faq.q3": "¿Funcionan sin conexión a internet?",
+        "La IA es nuestra compañera de taller: nos da una mano enorme con código, pruebas y prototipos para que una sola persona pueda sacar adelante todo esto. Pero el diseño, el ritmo y el cariño detrás de cada detalle siguen siendo bien humanos.",
+      "faq.q3": "¿Los puedo jugar en el bondi o sin Wi-Fi?",
       "faq.a3":
-        "La mayoría de los juegos de FoxoGames (empezando por Sudoku) están pensados para funcionar 100% offline y guardar tu progreso localmente en tu dispositivo.",
-      "faq.q4": "¿Puedo sugerir un nuevo juego o aportar al estudio?",
+        "Totalmente. La idea es que funcionen 100% offline y guarden tu progreso en tu propio celular, sin pedirte cuentas, correos ni permisos raros.",
+      "faq.q4": "¿Cómo puedo dar una mano o tirar ideas?",
       "faq.a4Prefix":
-        "Claro. Podés apoyar con una donación en cualquiera de los botones de arriba o escribirnos a ",
-      "faq.a4Suffix": " con tu idea para el próximo lanzamiento.",
+        "¡De mil maneras! Jugando ya sumás muchísimo, compartiendo la página con alguien que odie los anuncios también, y si querés dar una mano extra podés donar arriba o escribirme a ",
+      "faq.a4Suffix": " con la idea que te gustaría ver hecha realidad.",
       "footer.meta": "Sin trackers · Inspirado en ArtCraft",
       "modal.controlsPrefix": "CONTROLES",
       "modal.supportFallback": "Apoyar desarrollo",
@@ -151,6 +159,14 @@
       "pillars.p3.title": "Creative transparency",
       "pillars.p3.desc":
         "We pair human design judgment with AI tools to iterate faster and keep every game lightweight and free.",
+      "manifesto.kicker": "Our mission",
+      "manifesto.title": "Let's break down paywalls",
+      "manifesto.desc":
+        "The mobile gaming industry is full of paywalls that we want to tear down. We need your help to do it—whether by sharing our project, donating, or simply playing.",
+      "manifesto.share": "Share",
+      "manifesto.donate": "Donate",
+      "manifesto.play": "Play",
+      "manifesto.shared": "Link copied to share",
       "catalog.kicker": "02 / Catalog",
       "catalog.title": "FoxoGames catalog",
       "catalog.filterAll": "All",
@@ -195,19 +211,19 @@
         "We share prototypes, AI-assisted dev updates, and every new ad-free release.",
       "faq.kicker": "06 / FAQ",
       "faq.title": "Quick answers",
-      "faq.q1": "Are the games really ad-free?",
+      "faq.q1": "Are there really zero ads at all?",
       "faq.a1":
-        "Yes. No FoxoGames title includes banners, interstitials, or rewarded video ads. The project is sustained through voluntary donations from players.",
-      "faq.q2": "How do you use AI during development?",
+        "Really! No banners, no 30-second videos just to keep playing, no sneaky tricks. You should open a game to unwind, not to hunt for the tiny X button.",
+      "faq.q2": "How do you use AI without losing the human touch?",
       "faq.a2":
-        "We use AI as an assistant for coding, level prototyping, rule validation, and exploring ideas. Every title is designed, refined, and tested for a clean, cohesive experience.",
-      "faq.q3": "Do they work offline?",
+        "AI is our workshop buddy: it helps a ton with coding, testing, and prototyping so one person can bring all of this to life. But the feel, design, pacing, and care behind every detail stay purely human.",
+      "faq.q3": "Can I play on the bus or without Wi-Fi?",
       "faq.a3":
-        "Most FoxoGames titles (starting with Sudoku) are built to work 100% offline and save your progress locally on your device.",
-      "faq.q4": "Can I suggest a new game or contribute?",
+        "Absolutely. Everything is built to work 100% offline and save your progress right on your phone—no accounts, no emails, no weird permissions.",
+      "faq.q4": "How can I help out or pitch an idea?",
       "faq.a4Prefix":
-        "Of course. You can support the studio using either donation button above, or email us at ",
-      "faq.a4Suffix": " with your idea for the next release.",
+        "Lots of ways! Simply playing helps more than you think, sharing the site with someone who hates ads helps too, and if you'd like to chip in you can donate above or email me at ",
+      "faq.a4Suffix": " with the game idea you'd love to see next.",
       "footer.meta": "No trackers · Inspired by ArtCraft",
       "modal.controlsPrefix": "CONTROLS",
       "modal.supportFallback": "Support development",
@@ -448,6 +464,25 @@
     } catch {}
     showToast(`${UI_I18N[currentLang]["donate.copied"]}: ${alias}`);
   });
+
+  const shareProjectBtn = document.getElementById("shareProjectBtn");
+  if (shareProjectBtn) {
+    shareProjectBtn.addEventListener("click", async () => {
+      const shareUrl = "https://foxogames.pages.dev/";
+      const shareTitle = "FoxoGames";
+      const shareText = UI_I18N[currentLang]["manifesto.desc"];
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          return;
+        } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {}
+      showToast(`${UI_I18N[currentLang]["manifesto.shared"]}: ${shareUrl}`);
+    });
+  }
 
   /* ---------- Redes sociales ---------- */
   const socialIcons = {
