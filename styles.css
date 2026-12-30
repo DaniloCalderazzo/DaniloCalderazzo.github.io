@@ -529,6 +529,37 @@ a { color: inherit; }
   color: var(--gc-fg-muted);
 }
 
+.manifesto-banner {
+  margin-top: 20px;
+  background: var(--gc-panel);
+  border: 1px solid var(--gc-accent-border);
+  border-radius: var(--gc-radius-lg);
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--gc-shadow-accent);
+}
+.manifesto-copy { max-width: 640px; }
+.manifesto-copy h3 {
+  font-family: var(--gc-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.manifesto-copy p {
+  font-size: 14.5px;
+  color: var(--gc-fg-muted);
+}
+.manifesto-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 /* ---------- Catálogo ---------- */
 .filter-bar {
   display: flex;
