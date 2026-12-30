@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoxoGames — Guiones para Redes Sociales</title>
+  <link rel="icon" type="image/svg+xml" href="../logos/foxogames-emblema.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0E1014;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .head {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #262A33;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F59E0B;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 5vw, 32px);
+      letter-spacing: -0.03em;
+    }
+    h1 span { color: #F59E0B; }
+    .sub { font-size: 13.5px; color: #A1A1AA; margin-top: 4px; }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: #14161A;
+      color: #F4F4F5;
+      border: 1px solid #262A33;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: rgba(245,158,11,0.5); color: #F59E0B; }
+    .btn.primary { background: #F59E0B; border-color: #F59E0B; color: #0E1014; }
+
+    .card {
+      background: #14161A;
+      border: 1px solid #262A33;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .dur {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #F59E0B;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .voice {
+      background: #0E1014;
+      border: 1px solid #262A33;
+      border-left: 3px solid #F59E0B;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #F4F4F5;
+      margin: 10px 0 12px;
+      white-space: pre-line;
+    }
+    .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A1A1AA;
+      margin-bottom: 10px;
+    }
+    .meta strong { color: #F4F4F5; }
+    .benefits {
+      font-size: 12.5px;
+      color: #A1A1AA;
+      margin-top: 8px;
+    }
+    .benefits strong { color: #F59E0B; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #14161A;
+      border: 1px solid rgba(245,158,11,0.5);
+      color: #F4F4F5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">Teleprompter Móvil · Voz Propia + Música Suave</div>
+        <h1>Guiones <span>FoxoGames</span></h1>
+        <p class="sub">Leé cada guion directo desde el celular para grabar la voz y cerrá siempre con el intro de 5 s.</p>
+      </div>
+      <a class="btn" href="../">← Volver a la web</a>
+    </div>
+
+    <div id="scripts"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Post listo para LinkedIn</h2>
+        <button class="btn primary" type="button" data-copy="linkedin">Copiar post</button>
+      </div>
+      <div class="voice" id="linkedin">Fui project manager durante años, viviendo siempre apurado, hasta que mi cuerpo me frenó: me diagnosticaron neurosarcoidosis y atravesé 3 derrames cerebrales.
+
+En plena recuperación decidí reinventarme y abrir un camino más calmo y honesto: así nació FoxoGames 🦊
+
+La industria de juegos para móviles está llena de anuncios invasivos y muros de pago que queremos derribar. Con ayuda de la IA como herramienta de taller, estoy construyendo 6 juegos minimalistas, gratis, offline y con cero publicidad: Sudoku, Mahjong, Buscaminas, Flow Pipes, Block Blast y Running Fox.
+
+Si te interesa el proyecto, podés ayudarnos de tres formas simples: compartiendo, donando o simplemente jugando.
+
+👉 https://foxogames.pages.dev/
+
+#IndieDev #GameDev #IA #Minimalismo #Resiliencia #Uruguay</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado</div>
+
+  <script>
+    const DATA = [
+      {
+        id: "historia",
+        title: "0 · Video Fundacional (Historia + Muros de pago)",
+        dur: "45–55 s",
+        visual: "Anuncios molestos → web FoxoGames → iconos de los 6 juegos → botones Compartir/Donar/Jugar → Intro 5s",
+        text: "¿Te pasa que abrís un juego gratis para despejarte… y te comés tres anuncios antes de empezar?\n\nFui project manager durante años, viviendo a mil, hasta que me diagnosticaron neurosarcoidosis y atravesé tres derrames cerebrales.\n\nEn plena recuperación decidí reinventarme. Con ayuda de la IA estoy construyendo FoxoGames: juegos minimalistas, gratis, sin anuncios y sin muros de pago.\n\nLa industria móvil está llena de muros de pago que queremos derribar. Y para eso preciso tu ayuda: ya sea compartiendo el proyecto, donando o simplemente jugando.\n\nEntrá a FoxoGames y probá el primero gratis. Te espero.",
+        benefits: "Conexión humana · Propósito · Llamado claro a compartir/donar/jugar"
+      },
+      {
+        id: "sudoku",
+        title: "1 · Sudoku — FoxoGames",
+        dur: "30 s",
+        visual: "Tablero oscuro abriendo al instante → notas de lápiz → modo avión → Intro 5s",
+        text: "Abrís este Sudoku… y no te salta ni un solo anuncio.\n\nEstá hecho en modo oscuro para descansar la vista, con notas de lápiz rápidas y resaltado inteligente de filas y columnas.\n\nFunciona cien por ciento offline — ideal para el bondi o antes de dormir — y no te pide cuenta ni datos.\n\nSi te gusta entrenar la mente en paz, guardá este video.",
+        benefits: "Descansa la vista · Concentración · Offline · Cero interrupciones"
+      },
+      {
+        id: "mahjong",
+        title: "2 · Mahjong — FoxoGames",
+        dur: "25 s",
+        visual: "Fichas nítidas → emparejar pares suaves → despejar tablero → Intro 5s",
+        text: "Si necesitás bajar un cambio cinco minutos, mirá este Mahjong.\n\nFichas limpias, bien contrastadas para el celular y sin ningún cronómetro estresante ni anuncios entre partidas.\n\nTe ayuda a enfocar la atención y se guarda solo en tu teléfono.\n\nJugar gratis en foxogames.pages.dev.",
+        benefits: "Calma visual · Foco suave · Legible en pantalla chica · Sin estrés"
+      },
+      {
+        id: "buscaminas",
+        title: "3 · Buscaminas — FoxoGames",
+        dur: "30 s",
+        visual: "Primer toque seguro → modo bandera con una mano → final A vs B → Intro 5s",
+        text: "El clásico Buscaminas, pero arreglado para que nunca pierdas por mala suerte al empezar.\n\nPrimera jugada siempre segura, banderas rápidas para jugar con una sola mano y modo oscuro bien limpio.\n\nPura lógica, sin publicidad y tus récords guardados directo en tu celu. ¿Acá elegís A o B?",
+        benefits: "Deducción pura · 1ra jugada segura · Cómodo con una mano"
+      },
+      {
+        id: "flowpipes",
+        title: "4 · Flow Pipes — FoxoGames",
+        dur: "25 s",
+        visual: "Dedo uniendo nodos ámbar → nivel completo al 100% → Intro 5s",
+        text: "Uní cada par de puntos sin cruzar las tuberías hasta llenar el tablero.\n\nLo mejor no es solo lo relajante que es: no tiene barras de energía ni videos obligatorios cuando pasás de nivel.\n\nPerfecto para desconectar unos minutos y darle un respiro a la mente.\n\nEncontralo en foxogames.pages.dev.",
+        benefits: "Anti-estrés · Trazado táctil fluido · Sin energía diaria"
+      },
+      {
+        id: "blockblast",
+        title: "5 · Block Blast — FoxoGames",
+        dur: "25 s",
+        visual: "Pieza L rompiendo 2 líneas → vista previa → combo limpio → Intro 5s",
+        text: "Block Blast en modo oscuro, fluido y sin que te frenen con un anuncio para revivir.\n\nVista previa limpia antes de soltar cada pieza, combos bien claros y tus récords guardados sin pedirte cuenta.\n\nUn clásico rápido para entretenerte en cualquier lado sin muros de pago.\n\nLink en la bio.",
+        benefits: "Estrategia rápida · Satisfacción visual · Sin videos para revivir"
+      },
+      {
+        id: "runningfox",
+        title: "6 · Running Fox — FoxoGames",
+        dur: "25 s",
+        visual: "Web en el celular → saltar tronco → agacharse bajo rama → botones táctiles → Intro 5s",
+        text: "Conocé al zorrito de FoxoGames… ahora es jugable directo en nuestra web.\n\nSaltás troncos, te agachás bajo ramas y tratás de romper tu récord. No hay que instalar nada ni ver anuncios.\n\nEntrá desde el celular, jugate una partida y decime hasta cuántos puntos llegás.\n\nNos vemos en foxogames.pages.dev.",
+        benefits: "Instantáneo en el navegador · Sin descargas · Mascota propia"
+      }
+    ];
+
+    const wrap = document.getElementById("scripts");
+    wrap.innerHTML = DATA.map((s) => `
+      <article class="card">
+        <div class="card-head">
+          <h2>${s.title}</h2>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="dur">${s.dur}</span>
+            <button class="btn primary" type="button" data-copy="${s.id}">Copiar voz</button>
+          </div>
+        </div>
+        <div class="meta"><strong>Visual:</strong> ${s.visual}</div>
+        <div class="voice" id="${s.id}">${s.text}</div>
+        <div class="benefits"><strong>Beneficios:</strong> ${s.benefits}</div>
+      </article>
+    `).join("");
+
+    const toast = document.getElementById("toast");
+    let t;
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try { await navigator.clipboard.writeText(el.textContent); } catch {}
+        toast.textContent = "Guion copiado";
+        toast.classList.add("show");
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove("show"), 1600);
+      });
+    });
+  </script>
+</body>
+</html>
